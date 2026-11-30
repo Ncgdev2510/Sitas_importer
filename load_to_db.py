@@ -195,6 +195,8 @@ def upsert_match(
                 phase_id = excluded.phase_id,
                 round_name = excluded.round_name,
                 scheduled_at = excluded.scheduled_at,
+                home_club_id = excluded.home_club_id,
+                away_club_id = excluded.away_club_id,
                 home_score = excluded.home_score,
                 away_score = excluded.away_score,
                 played = excluded.played,

@@ -175,8 +175,11 @@ class ClupikClient:
         response = self._request(url, allow_404=allow_404)
         return response.text if response is not None else None
 
-    def get_tournament_list(self, manager_id: int) -> str:
-        html = self.get(f"/es/manager/{manager_id}/tournaments")
+    def get_tournament_list(self, manager_id: int, season_id: int | None = None) -> str:
+        path = f"/es/manager/{manager_id}/tournaments"
+        if season_id is not None:
+            path += f"?season={season_id}&category=&sex=&tournament_status="
+        html = self.get(path)
         if html is None:
             raise RuntimeError(f"Torneos del manager {manager_id} no encontrados (404)")
         return html

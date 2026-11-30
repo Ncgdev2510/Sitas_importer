@@ -117,8 +117,9 @@ async function init() {
     }
   }
 
-  // Cargar módulos dinámicos (Próxima fecha, Carrusel, Transmisiones y Noticias)
+  // Cargar módulos dinámicos (Próxima fecha, Podios, Carrusel, Transmisiones y Noticias)
   loadUpcomingSchedule();
+  loadPodiumsSection();
   loadPhotoCarousel();
   loadStreamsSection();
   loadNewsFeed();
@@ -486,11 +487,8 @@ function renderPhaseData(tournament) {
   if (!activePhase) return;
 
   const phaseName = activePhase.name || 'Fase';
-  const isPlayoff = Boolean(
-    activePhase.is_playoff ||
-    activePhase.bracket ||
-    ['COPA', 'PLAYOFF', 'ORO', 'PLATA', 'BRONCE'].some((w) => phaseName.toUpperCase().includes(w))
-  );
+  const hasBracket = Boolean(activePhase.bracket && activePhase.bracket.rounds && activePhase.bracket.rounds.length > 0);
+  const isPlayoff = Boolean(activePhase.is_playoff || hasBracket);
 
   DOM.standingsPhaseName.textContent = phaseName;
   DOM.matchesPhaseName.textContent = phaseName;
@@ -696,8 +694,8 @@ function renderBracketTree(activePhase, tournament) {
     (round.matches || []).forEach((m) => {
       const homeName = m.home_club?.name || m.home_club_name || 'Por definir';
       const awayName = m.away_club?.name || m.away_club_name || 'Por definir';
-      const isSitasHome = homeName.toUpperCase().includes(state.targetClub);
-      const isSitasAway = awayName.toUpperCase().includes(state.targetClub);
+      const isSitasHome = homeName.toUpperCase().includes(state.targetClub) || (isNationalTournament(tournament) && homeName.toUpperCase().includes('CAPITAL'));
+      const isSitasAway = awayName.toUpperCase().includes(state.targetClub) || (isNationalTournament(tournament) && awayName.toUpperCase().includes('CAPITAL'));
       const isSitas = isSitasHome || isSitasAway;
 
       const played = Boolean(m.played);
@@ -1585,6 +1583,7 @@ function setupScrollSpy() {
   const sections = [
     document.getElementById('section-upcoming'),
     document.getElementById('section-tournaments'),
+    document.getElementById('section-podiums'),
     document.getElementById('section-streams'),
     document.getElementById('section-carousel'),
     document.getElementById('section-news')
@@ -1932,6 +1931,622 @@ async function loadStreamsSection() {
   if (window.lucide) {
     window.lucide.createIcons();
   }
+}
+
+// ==========================================================================
+// SECCIÓN: PODIOS HISTÓRICOS & SELECCIÓN CAPITAL (ARGENTINOS)
+// ==========================================================================
+async function loadPodiumsSection() {
+  const clubContainer = document.getElementById('podiums-club-container');
+  const argentinosGrid = document.getElementById('podiums-argentinos-grid');
+  if (!clubContainer && !argentinosGrid) return;
+
+  let podiumsData = null;
+  try {
+    const res = await fetch('podiums.json');
+    if (res.ok) {
+      podiumsData = await res.json();
+    }
+  } catch (e) {
+    console.error('Error cargando podiums.json:', e);
+  }
+
+  if (!podiumsData) {
+    if (clubContainer) {
+      clubContainer.innerHTML = `
+        <div class="podiums-empty-state">
+          <i data-lucide="award" style="width: 32px; height: 32px;"></i>
+          <p>No se pudieron cargar los podios históricos en este momento.</p>
+        </div>
+      `;
+    }
+    if (window.lucide) window.lucide.createIcons();
+    return;
+  }
+
+  const allClub = podiumsData.club_podiums || [];
+  const allArgentinos = podiumsData.argentinos || [];
+  const seasons = [...(podiumsData.seasons || ['2026'])].sort((a, b) => Number(b) - Number(a));
+
+  const podiumState = {
+    season: seasons[0] || '2026',
+    compGroup: 'ALL',
+    category: 'ALL',
+    onlyTop3: false,
+    viewMode: 'matrix', // 'matrix' | 'list'
+  };
+
+  const seasonPillsEl = document.getElementById('podiums-season-pills');
+  const viewSwitcherEl = document.getElementById('podiums-view-switcher');
+  const compSelectEl = document.getElementById('podiums-comp-select');
+  const catSelectEl = document.getElementById('podiums-category-select');
+  const onlyTop3El = document.getElementById('podiums-only-top3');
+
+  const countGoldEl = document.getElementById('podium-count-gold');
+  const countSilverEl = document.getElementById('podium-count-silver');
+  const countBronzeEl = document.getElementById('podium-count-bronze');
+  const countTotalEl = document.getElementById('podium-count-total');
+  const liveNoteEl = document.getElementById('podium-live-note');
+  const argSeasonIndEl = document.getElementById('argentinos-season-indicator');
+
+  const MATRIX_ROW_ORDER = [
+    'PRIMERA A',
+    'PRIMERA B',
+    'PRIMERA MASCULINO',
+    'SUB 20',
+    'SUB 20 (SITAS B)',
+    'SUB 17',
+    'SUB 17 FLEX',
+    'SUB 14',
+    'SUB 14 FLEX',
+    'SUB 12',
+    'MAXI 30',
+  ];
+
+  function formatCategoryTitle(cat) {
+    if (!cat) return '';
+    return String(cat)
+      .toLowerCase()
+      .replace(/(^|\s|\()([a-záéíóúñ])/g, (_, p1, p2) => p1 + p2.toUpperCase())
+      .replace(/\bSitas\b/g, 'SITAS');
+  }
+
+  function normalizeMatrixCategoryKey(entryOrCat) {
+    if (entryOrCat && typeof entryOrCat === 'object') {
+      const compU = String(entryOrCat.competition || '').toUpperCase();
+      const rawU = String(entryOrCat.raw_category || entryOrCat.category || '').toUpperCase();
+      if (compU.includes('FEDERAL') || rawU.includes('FEDERAL')) {
+        return 'PRIMERA B';
+      }
+      const catU = String(entryOrCat.category || '').trim().toUpperCase();
+      if (catU === 'MAYORES FEMENINA' || catU === 'MAYORES FEMENINO') {
+        return 'PRIMERA A';
+      }
+      return catU;
+    }
+    const u = String(entryOrCat || '').trim().toUpperCase();
+    if (u.includes('FEDERAL')) return 'PRIMERA B';
+    if (u === 'MAYORES FEMENINA' || u === 'MAYORES FEMENINO') return 'PRIMERA A';
+    return u;
+  }
+
+  function getRankTierClass(entry) {
+    if (entry.status === 'en_curso') return 'status-live';
+    if (entry.status === 'pendiente' || entry.position === null || entry.position === undefined) return 'rank-low';
+    const pos = Number(entry.position);
+    const isMain = entry.is_main_podium !== false && !entry.is_secondary_cup;
+    if (isMain && pos === 1) return 'rank-1';
+    if (isMain && pos === 2) return 'rank-2';
+    if (isMain && pos === 3) return 'rank-3';
+    const cupU = String(entry.cup || '').toUpperCase();
+    if (cupU.includes('PLATA') || pos <= 5) return 'rank-mid';
+    return 'rank-low';
+  }
+
+  function renderRankBadge(entry, compact = false) {
+    const cls = compact ? ' compact' : '';
+    if (entry.status === 'en_curso') {
+      const partial = entry.partial_position ? ` · #${entry.partial_position}` : '';
+      return `<span class="podium-rank-badge badge-live${cls}">⚡ En curso${partial}</span>`;
+    }
+    if (entry.status === 'pendiente' || entry.position === null || entry.position === undefined) {
+      return `<span class="podium-rank-badge badge-other${cls}">⏳ Pendiente</span>`;
+    }
+    const pos = Number(entry.position);
+    const isMain = entry.is_main_podium !== false && !entry.is_secondary_cup;
+    if (pos === 1 && isMain) return `<span class="podium-rank-badge badge-1${cls}">🥇 1° Campeón</span>`;
+    if (pos === 2 && isMain) return `<span class="podium-rank-badge badge-2${cls}">🥈 2° Subcampeón</span>`;
+    if (pos === 3 && isMain) return `<span class="podium-rank-badge badge-3${cls}">🥉 3° Puesto</span>`;
+    const cupU = String(entry.cup || '').toUpperCase();
+    const badgeColor = cupU.includes('PLATA') || pos <= 5 ? 'badge-mid' : 'badge-low';
+    return `<span class="podium-rank-badge ${badgeColor}${cls}">${pos}° Puesto</span>`;
+  }
+
+  function renderCupTag(entry, showCompIfClasif = false) {
+    const cup = entry.cup || '';
+    const cupU = cup.toUpperCase();
+    if (entry.scope === 'NACIONAL') {
+      return `<span class="podium-meta-tag tag-nacional">${escapeHtml(entry.competition)}</span>`;
+    }
+    if (showCompIfClasif && entry.competition_group === 'CLASIFICATORIO') {
+      return `<span class="podium-meta-tag tag-oro">Clasificatorio</span>`;
+    }
+    if (cupU.includes('ORO')) {
+      return `<span class="podium-meta-tag tag-oro">Copa de Oro</span>`;
+    }
+    if (cupU.includes('PLATA')) {
+      return `<span class="podium-meta-tag tag-plata">Copa de Plata</span>`;
+    }
+    if (cupU.includes('BRONCE')) {
+      return `<span class="podium-meta-tag tag-bronce">Copa de Bronce</span>`;
+    }
+    if (cup) {
+      return `<span class="podium-meta-tag">${escapeHtml(cup)}</span>`;
+    }
+    return '';
+  }
+
+  function jumpToTournamentById(tournamentId) {
+    if (!tournamentId || !state.data || !state.data.tournaments) return;
+    const t = state.data.tournaments.find((item) => item.id === tournamentId);
+    if (!t) return;
+
+    const targetScope = isNationalTournament(t) ? 'NACIONAL' : 'METRO';
+    state.currentScope = targetScope;
+    state.selectedSeason = t.season || state.selectedSeason;
+    state.selectedCategory = t.category || state.selectedCategory;
+    if (t.edition) state.selectedEdition = t.edition;
+
+    if (DOM.scopeTabMetro) DOM.scopeTabMetro.classList.toggle('active', targetScope === 'METRO');
+    if (DOM.scopeTabNacional) DOM.scopeTabNacional.classList.toggle('active', targetScope === 'NACIONAL');
+
+    populateCategories();
+    selectTournament(t.id);
+
+    const phases = t.phases || [];
+    const preferredIdx = phases.findIndex((p) => {
+      const n = (p.name || '').toUpperCase();
+      return n.includes('POSICIONES FINALES') || n.includes('ORO') || n.includes('1º - 4º') || n.includes('1° - 4°') || n.includes('1°- 4°');
+    });
+    if (preferredIdx >= 0) {
+      state.selectedPhaseIndex = preferredIdx;
+      renderPhases(t);
+      renderPhaseData(t);
+    }
+
+    const sectionEl = document.getElementById('section-tournaments');
+    if (sectionEl) {
+      sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function renderFilterControls() {
+    if (seasonPillsEl) {
+      seasonPillsEl.innerHTML = seasons
+        .map(
+          (s) =>
+            `<button type="button" class="podium-pill ${String(podiumState.season) === String(s) ? 'active' : ''}" data-season="${escapeHtml(s)}">${escapeHtml(s)}</button>`
+        )
+        .join('');
+
+      seasonPillsEl.querySelectorAll('.podium-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          podiumState.season = btn.dataset.season;
+          renderFilterControls();
+          renderAll();
+        });
+      });
+    }
+
+    if (viewSwitcherEl && !viewSwitcherEl._podiumBound) {
+      viewSwitcherEl._podiumBound = true;
+      viewSwitcherEl.querySelectorAll('.podium-view-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          podiumState.viewMode = btn.dataset.view || 'matrix';
+          viewSwitcherEl.querySelectorAll('.podium-view-btn').forEach((b) => {
+            const isAct = b.dataset.view === podiumState.viewMode;
+            b.classList.toggle('active', isAct);
+            b.setAttribute('aria-selected', String(isAct));
+          });
+          renderClubPodiums();
+        });
+      });
+    }
+
+    if (compSelectEl && !compSelectEl._podiumBound) {
+      compSelectEl._podiumBound = true;
+      compSelectEl.addEventListener('change', () => {
+        podiumState.compGroup = compSelectEl.value;
+        renderAll();
+      });
+    }
+
+    if (catSelectEl && catSelectEl.options.length <= 1) {
+      const uniqueCatKeys = [];
+      allClub.forEach((e) => {
+        const k = normalizeMatrixCategoryKey(e);
+        if (k && !uniqueCatKeys.includes(k)) uniqueCatKeys.push(k);
+      });
+      uniqueCatKeys.sort((a, b) => {
+        const ia = MATRIX_ROW_ORDER.indexOf(a);
+        const ib = MATRIX_ROW_ORDER.indexOf(b);
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      });
+      catSelectEl.innerHTML =
+        `<option value="ALL">Todas las categorías</option>` +
+        uniqueCatKeys
+          .map((k) => {
+            const label =
+              k === 'PRIMERA A'
+                ? 'Primera A / Liga Nacional'
+                : k === 'PRIMERA B'
+                  ? 'Primera B / Liga Federal'
+                  : formatCategoryTitle(k);
+            return `<option value="${escapeHtml(k)}">${escapeHtml(label)}</option>`;
+          })
+          .join('');
+
+      catSelectEl.addEventListener('change', () => {
+        podiumState.category = catSelectEl.value;
+        renderAll();
+      });
+    }
+
+    if (onlyTop3El && !onlyTop3El._podiumBound) {
+      onlyTop3El._podiumBound = true;
+      onlyTop3El.addEventListener('change', () => {
+        podiumState.onlyTop3 = onlyTop3El.checked;
+        renderAll();
+      });
+    }
+  }
+
+  function renderMatrixCellItems(entries, isAperturaCol = false) {
+    if (!entries || entries.length === 0) {
+      return `<span class="matrix-empty-dash">—</span>`;
+    }
+    return `<div class="matrix-cell-stack">` + entries.map((e) => {
+      const rankCls = getRankTierClass(e);
+      const clickAttr = e.tournament_id ? `data-tid="${e.tournament_id}" title="Ver detalle del torneo"` : '';
+      const clickCls = e.tournament_id ? ' clickable' : '';
+
+      return `
+        <div class="matrix-cell-item ${rankCls}${clickCls}" ${clickAttr}>
+          <div class="matrix-cell-top">
+            ${renderRankBadge(e, true)}
+            ${renderCupTag(e, isAperturaCol)}
+          </div>
+          <div class="matrix-cell-detail">${escapeHtml(e.detail || e.note || 'Resultado oficial')}</div>
+        </div>
+      `;
+    }).join('') + `</div>`;
+  }
+
+  function renderMatrixView(displayList) {
+    const bySeason = new Map();
+    displayList.forEach((e) => {
+      const s = String(e.season);
+      if (!bySeason.has(s)) bySeason.set(s, []);
+      bySeason.get(s).push(e);
+    });
+
+    const showApertura = podiumState.compGroup === 'ALL' || podiumState.compGroup === 'APERTURA' || podiumState.compGroup === 'CLASIFICATORIO';
+    const showClausura = podiumState.compGroup === 'ALL' || podiumState.compGroup === 'CLAUSURA';
+    const showLigas = podiumState.compGroup === 'ALL' || podiumState.compGroup === 'LIGAS';
+
+    let html = '';
+
+    bySeason.forEach((seasonEntries, seasonKey) => {
+      const sGold = seasonEntries.filter((e) => e.is_main_podium && e.position === 1).length;
+      const sSilver = seasonEntries.filter((e) => e.is_main_podium && e.position === 2).length;
+      const sBronze = seasonEntries.filter((e) => e.is_main_podium && e.position === 3).length;
+
+      // Agrupar por categoría normalizada
+      const rowsMap = new Map();
+      seasonEntries.forEach((e) => {
+        const key = normalizeMatrixCategoryKey(e);
+        if (!rowsMap.has(key)) {
+          rowsMap.set(key, { key, apertura: [], clausura: [], ligas: [] });
+        }
+        const row = rowsMap.get(key);
+        if (e.competition_group === 'LIGAS') {
+          row.ligas.push(e);
+        } else if (e.competition_group === 'CLAUSURA') {
+          row.clausura.push(e);
+        } else {
+          // Apertura + Clasificatorio
+          row.apertura.push(e);
+        }
+      });
+
+      const sortedRows = Array.from(rowsMap.values()).sort((a, b) => {
+        const ia = MATRIX_ROW_ORDER.indexOf(a.key);
+        const ib = MATRIX_ROW_ORDER.indexOf(b.key);
+        if (ia !== ib) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+        return a.key.localeCompare(b.key);
+      });
+
+      const aperturaHeader = podiumState.compGroup === 'CLASIFICATORIO' ? 'Clasificatorio' : 'Torneo Apertura';
+
+      html += `
+        <div class="podiums-season-block">
+          <div class="podiums-season-header">
+            <h3 class="podiums-season-title">
+              <span class="podiums-season-year-tag">${escapeHtml(seasonKey)}</span>
+              Cuadro de Honor — Temporada ${escapeHtml(seasonKey)}
+            </h3>
+            <div class="podiums-season-summary">
+              <span>🥇 ${sGold}</span>
+              <span>·</span>
+              <span>🥈 ${sSilver}</span>
+              <span>·</span>
+              <span>🥉 ${sBronze}</span>
+            </div>
+          </div>
+
+          <div class="podiums-table-card">
+            <div class="podiums-table-scroll">
+              <table class="podiums-matrix-table">
+                <thead>
+                  <tr>
+                    <th class="col-cat">Categoría</th>
+                    ${showApertura ? `<th>${aperturaHeader}</th>` : ''}
+                    ${showClausura ? `<th>Torneo Clausura</th>` : ''}
+                    ${showLigas ? `<th>Ligas Nacionales / Federal</th>` : ''}
+                  </tr>
+                </thead>
+                <tbody>
+      `;
+
+      sortedRows.forEach((r) => {
+        r.apertura.sort((a, b) => (a.competition_group === 'APERTURA' ? 0 : 1) - (b.competition_group === 'APERTURA' ? 0 : 1));
+        const subLabel =
+          r.key === 'PRIMERA A' && r.ligas.length > 0
+            ? 'Liga Nacional Mayores'
+            : r.key === 'PRIMERA B' && r.ligas.length > 0
+              ? 'Liga Federal Mayores'
+              : '';
+
+        html += `
+          <tr>
+            <td class="col-cat">
+              ${escapeHtml(formatCategoryTitle(r.key))}
+              ${subLabel ? `<span class="matrix-cat-sub">${escapeHtml(subLabel)}</span>` : ''}
+            </td>
+            ${showApertura ? `<td class="col-comp">${renderMatrixCellItems(r.apertura, true)}</td>` : ''}
+            ${showClausura ? `<td class="col-comp">${renderMatrixCellItems(r.clausura, false)}</td>` : ''}
+            ${showLigas ? `<td class="col-comp">${renderMatrixCellItems(r.ligas, false)}</td>` : ''}
+          </tr>
+        `;
+      });
+
+      html += `
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    return html;
+  }
+
+  function renderListView(displayList) {
+    let html = `
+      <div class="podiums-table-card">
+        <div class="podiums-table-scroll">
+          <table class="podiums-list-table">
+            <thead>
+              <tr>
+                <th>Categoría</th>
+                <th>Torneo</th>
+                <th>Copa / Fase</th>
+                <th>Posición</th>
+                <th>Definición</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+    `;
+
+    displayList.forEach((e) => {
+      const tier = getRankTierClass(e);
+      const rowCls = tier ? `row-${tier}` : '';
+      const clickAttr = e.tournament_id ? `data-tid="${e.tournament_id}"` : '';
+      const clickCls = e.tournament_id ? ' clickable-row' : '';
+
+      html += `
+        <tr class="${rowCls}${clickCls}" ${clickAttr}>
+          <td class="td-cat-bold">${escapeHtml(formatCategoryTitle(e.category))}</td>
+          <td>${escapeHtml(e.competition)}</td>
+          <td>${renderCupTag(e, false) || '—'}</td>
+          <td>${renderRankBadge(e, true)}</td>
+          <td class="td-detail-muted">${escapeHtml(e.detail || e.note || '—')}</td>
+          <td>${e.tournament_id ? `<span class="podium-row-go">Ver →</span>` : ''}</td>
+        </tr>
+      `;
+    });
+
+    html += `
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    return html;
+  }
+
+  function renderClubPodiums() {
+    const baseFiltered = allClub.filter((e) => {
+      if (String(e.season) !== String(podiumState.season)) return false;
+      if (podiumState.compGroup !== 'ALL' && e.competition_group !== podiumState.compGroup) return false;
+      if (podiumState.category !== 'ALL' && normalizeMatrixCategoryKey(e) !== podiumState.category) return false;
+      return true;
+    });
+
+    // Medallero siempre calculado sobre podios oficiales finalizados del filtro actual (excluyendo Argentinos)
+    const goldCount = baseFiltered.filter((e) => e.is_main_podium && Number(e.position) === 1).length;
+    const silverCount = baseFiltered.filter((e) => e.is_main_podium && Number(e.position) === 2).length;
+    const bronzeCount = baseFiltered.filter((e) => e.is_main_podium && Number(e.position) === 3).length;
+    const liveCount = baseFiltered.filter((e) => e.status === 'en_curso').length;
+
+    if (countGoldEl) countGoldEl.textContent = goldCount;
+    if (countSilverEl) countSilverEl.textContent = silverCount;
+    if (countBronzeEl) countBronzeEl.textContent = bronzeCount;
+    if (countTotalEl) countTotalEl.textContent = goldCount + silverCount + bronzeCount;
+    if (liveNoteEl) {
+      liveNoteEl.textContent = liveCount > 0 ? `⚡ ${liveCount} ${liveCount === 1 ? 'definición en curso' : 'definiciones en curso'}` : 'Torneos finalizados';
+    }
+
+    const displayList = podiumState.onlyTop3
+      ? baseFiltered.filter((e) => e.is_main_podium && Number(e.position) >= 1 && Number(e.position) <= 3)
+      : baseFiltered;
+
+    if (!clubContainer) return;
+
+    if (displayList.length === 0) {
+      clubContainer.innerHTML = `
+        <div class="podiums-empty-state">
+          <i data-lucide="filter-x" style="width: 32px; height: 32px;"></i>
+          <p>No hay resultados registrados para los filtros seleccionados.</p>
+        </div>
+      `;
+      if (window.lucide) window.lucide.createIcons();
+      return;
+    }
+
+    clubContainer.innerHTML =
+      podiumState.viewMode === 'list' ? renderListView(displayList) : renderMatrixView(displayList);
+
+    clubContainer.querySelectorAll('[data-tid]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const tid = Number(el.dataset.tid);
+        if (tid) jumpToTournamentById(tid);
+      });
+    });
+
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  function renderArgentinosSubsection() {
+    if (!argentinosGrid) return;
+
+    const filteredArg = allArgentinos.filter((a) => String(a.season) === String(podiumState.season));
+
+    if (argSeasonIndEl) {
+      argSeasonIndEl.textContent = `Temporada ${podiumState.season}`;
+    }
+
+    if (filteredArg.length === 0) {
+      argentinosGrid.innerHTML = `
+        <div class="podiums-empty-state">
+          <i data-lucide="users" style="width: 28px; height: 28px;"></i>
+          <p>No hay participaciones en Campeonatos Argentinos cargadas para la temporada ${escapeHtml(podiumState.season)}.</p>
+        </div>
+      `;
+      if (window.lucide) window.lucide.createIcons();
+      return;
+    }
+
+    const hasAnyRoster = filteredArg.some(
+      (a) =>
+        (Array.isArray(a.players) && a.players.length > 0) ||
+        (Array.isArray(a.staff) && a.staff.length > 0) ||
+        Boolean((a.note || '').trim())
+    );
+
+    let html = `
+      <div class="podiums-table-scroll">
+        <table class="argentinos-table">
+          <thead>
+            <tr>
+              <th>Categoría</th>
+              <th>Resultado</th>
+              <th>Definición</th>
+              ${hasAnyRoster ? `<th>Representantes de SITAS convocados</th>` : ''}
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+    `;
+
+    filteredArg.forEach((a) => {
+      const players = Array.isArray(a.players) ? a.players : [];
+      const staff = Array.isArray(a.staff) ? a.staff : [];
+      const hasPeople = players.length > 0 || staff.length > 0;
+
+      const playersHtml = players
+        .map((p) => {
+          if (typeof p === 'string') {
+            return `<span class="argentino-player-pill"><span>${escapeHtml(p)}</span></span>`;
+          }
+          const roleHtml = p.role ? `<span class="argentino-player-role">${escapeHtml(p.role)}</span>` : '';
+          return `<span class="argentino-player-pill"><span>${escapeHtml(p.name || '')}</span>${roleHtml}</span>`;
+        })
+        .join('');
+
+      const staffHtml = staff
+        .map((s) => {
+          if (typeof s === 'string') {
+            return `<span class="argentino-player-pill staff-pill"><span>${escapeHtml(s)}</span><span class="argentino-player-role">CT</span></span>`;
+          }
+          const roleHtml = `<span class="argentino-player-role">${escapeHtml(s.role || 'CT')}</span>`;
+          return `<span class="argentino-player-pill staff-pill"><span>${escapeHtml(s.name || '')}</span>${roleHtml}</span>`;
+        })
+        .join('');
+
+      const rosterHtml = hasPeople
+        ? `<div class="argentino-players-list">${playersHtml}${staffHtml}</div>`
+        : a.note
+          ? `<span class="argentino-roster-note">${escapeHtml(a.note)}</span>`
+          : `<span class="matrix-empty-dash">—</span>`;
+
+      html += `
+        <tr>
+          <td class="arg-cat-cell">
+            ${escapeHtml(formatCategoryTitle(a.category))}
+            ${a.venue ? `<span class="arg-venue-sub">📍 ${escapeHtml(a.venue)}</span>` : ''}
+          </td>
+          <td>${renderRankBadge(a, true)}</td>
+          <td class="arg-detail-cell">${escapeHtml(a.final_detail || '—')}</td>
+          ${hasAnyRoster ? `<td class="arg-roster-cell">${rosterHtml}</td>` : ''}
+          <td>
+            ${
+              a.tournament_id
+                ? `<button type="button" class="argentino-view-btn" data-tid="${a.tournament_id}">Ver <i data-lucide="arrow-right" style="width:13px;height:13px;"></i></button>`
+                : ''
+            }
+          </td>
+        </tr>
+      `;
+    });
+
+    html += `
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    argentinosGrid.innerHTML = html;
+
+    argentinosGrid.querySelectorAll('.argentino-view-btn[data-tid]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tid = Number(btn.dataset.tid);
+        if (tid) jumpToTournamentById(tid);
+      });
+    });
+
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  function renderAll() {
+    renderClubPodiums();
+    renderArgentinosSubsection();
+  }
+
+  renderFilterControls();
+  renderAll();
 }
 
 // Boot

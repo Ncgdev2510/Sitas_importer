@@ -40,6 +40,7 @@ from infrastructure.clupik.parser import (
     is_playoff_phase,
     parse_playoff_bracket,
     generate_playoff_standings,
+    has_knockout_rounds,
 )
 from domain.entities import Tournament
 
@@ -158,21 +159,31 @@ def extract_tournament(
                                     bm["venue"] = cm.venue
 
             matches = playoff_matches
-            standings = generate_playoff_standings(matches, tournament_id, phase_id, phase_name)
+            standings = generate_playoff_standings(
+                matches, tournament_id, phase_id, phase_name, bracket_dict=bracket_dict
+            )
             club_standing = get_standing_for_club(standings, club_name)
             club_matches = get_matches_for_club(matches, club_name)
         else:
             standings = parse_standings(ranking_html, tournament_id, phase_id, phase_name) if ranking_html else []
             club_standing = get_standing_for_club(standings, club_name)
 
-            # Si la fase regular no está activa y su tabla está vacía, evitamos request innecesaria de calendario
-            if not phase["is_active"] and not standings:
+            # Si la fase regular no está activa y su tabla está vacía, igual consultamos calendario
+            # si el nombre sugiere una fase de definición (ej. PUESTOS 1° - 4°)
+            is_placement_name = any(w in (phase_name or "").upper() for w in ["PUESTO", "FINAL", "PLAYOFF", "COPA"])
+            if not phase["is_active"] and not standings and not is_placement_name:
                 matches = []
                 club_matches = []
             else:
                 calendar_html = client.get_calendar(tournament_id, phase_id)
                 if calendar_html:
                     matches = parse_calendar(calendar_html, tournament_id, phase_id, phase_name)
+                    if not standings and matches and has_knockout_rounds(matches):
+                        is_playoff = True
+                        standings = generate_playoff_standings(
+                            matches, tournament_id, phase_id, phase_name
+                        )
+                        club_standing = get_standing_for_club(standings, club_name)
                     club_matches = get_matches_for_club(matches, club_name)
                 else:
                     matches = []

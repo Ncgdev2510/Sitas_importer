@@ -11,6 +11,7 @@ import sqlite3
 from typing import Any
 
 from infrastructure.db.database import get_db_connection, DEFAULT_DB_PATH
+from infrastructure.clupik.parser import classify_playoff_round, has_knockout_rounds
 
 
 def get_seasons(conn: sqlite3.Connection | None = None) -> list[str]:
@@ -103,10 +104,10 @@ def get_tournament_full_detail(tournament_id: int, conn: sqlite3.Connection | No
         ).fetchall()
         p_dict["matches"] = [dict(m) for m in matches_rows]
 
-        # Determinar si es fase de playoff / eliminatorias
-        is_playoff = bool(p_dict.get("is_playoff")) or any(
-            w in (p["name"] or "").upper() for w in ["COPA", "PLAYOFF", "ORO", "PLATA", "BRONCE"]
-        )
+        # Determinar si es fase de playoff / eliminatorias reales (no Copas todos-contra-todos por Jornadas)
+        has_bracket_data = bool(p_dict.get("bracket_data"))
+        has_ko_matches = has_knockout_rounds(p_dict["matches"])
+        is_playoff = has_bracket_data or has_ko_matches
         p_dict["is_playoff"] = is_playoff
 
         if is_playoff:
@@ -369,19 +370,567 @@ def export_carousel_for_frontend(
     return out_file
 
 
+def _format_round_label(round_name: str) -> str:
+    r = (round_name or "").strip()
+    kind, param = classify_playoff_round(r)
+    if kind == "final":
+        return "Final"
+    if kind == "third_place":
+        return "3° Puesto"
+    if kind == "placement":
+        return f"{param}° Puesto"
+    if kind == "semifinal":
+        return "Semifinal"
+    if kind == "quarterfinal":
+        return "Cuartos de final"
+    return r or "Eliminatoria"
+
+
+def _find_team_last_bracket_match(phase: dict[str, Any], club_name: str) -> dict[str, Any] | None:
+    """Encuentra el cruce de instancia más alta de `club_name` en el cuadro de una fase."""
+    br = phase.get("bracket")
+    if not br or not br.get("rounds"):
+        return None
+
+    target_upper = club_name.strip().upper()
+    stage_order = {
+        "final": 100,
+        "third_place": 95,
+        "placement": 90,
+        "semifinal": 60,
+        "quarterfinal": 40,
+        "early": 20,
+        "other": 10,
+    }
+
+    best: tuple[int, dict[str, Any]] | None = None
+    for r in br.get("rounds", []):
+        r_name = r.get("round_name") or ""
+        kind, _ = classify_playoff_round(r_name)
+        prio = stage_order.get(kind, 10)
+        for mu in r.get("matches", []):
+            hc = mu.get("home_club") or {}
+            ac = mu.get("away_club") or {}
+            hn = (hc.get("name") or "").strip()
+            an = (ac.get("name") or "").strip()
+            if hn.upper() == target_upper or an.upper() == target_upper:
+                is_home = hn.upper() == target_upper
+                opponent = an if is_home else hn
+                games = mu.get("games") or []
+                played_games = [g for g in games if g.get("played") and g.get("home_score") is not None and g.get("away_score") is not None]
+                is_series = len(games) > 1
+
+                my_wins = 0
+                opp_wins = 0
+                last_my_score = None
+                last_opp_score = None
+                for g in played_games:
+                    hs, as_ = g["home_score"], g["away_score"]
+                    ms, os_ = (hs, as_) if is_home else (as_, hs)
+                    last_my_score, last_opp_score = ms, os_
+                    if ms > os_:
+                        my_wins += 1
+                    elif os_ > ms:
+                        opp_wins += 1
+
+                is_finished = bool(mu.get("is_finished"))
+                if not is_finished:
+                    if hc.get("is_winner") or ac.get("is_winner") or mu.get("series_winner") in ("home", "away"):
+                        is_finished = True
+                    elif not is_series and len(played_games) == 1:
+                        is_finished = True
+
+                info = {
+                    "round_name": r_name,
+                    "round_label": _format_round_label(r_name),
+                    "round_kind": kind,
+                    "opponent": opponent,
+                    "is_series": is_series,
+                    "is_finished": is_finished,
+                    "played": len(played_games) > 0,
+                    "my_wins": my_wins,
+                    "opp_wins": opp_wins,
+                    "my_score": last_my_score,
+                    "opp_score": last_opp_score,
+                }
+                if best is None or prio >= best[0]:
+                    best = (prio, info)
+
+    return best[1] if best else None
+
+
+def _format_bracket_detail(info: dict[str, Any]) -> str:
+    label = info["round_label"]
+    opp = info["opponent"]
+    if not info["played"]:
+        return f"{label} vs {opp} (resultado pendiente)"
+    if not info["is_finished"]:
+        return f"{label} en curso ({info['my_wins']}-{info['opp_wins']}) vs {opp}"
+    if info["is_series"]:
+        return f"{label} {info['my_wins']}-{info['opp_wins']} vs {opp}"
+    return f"{label} {info['my_score']}-{info['opp_score']} vs {opp}"
+
+
+def _pretty_cup_name(phase_name: str, is_national: bool = False) -> str:
+    u = (phase_name or "").upper()
+    if "POSICIONES FINALES" in u:
+        return "Posiciones Finales"
+    if "ORO" in u:
+        return "Copa de Oro"
+    if "PLATA" in u:
+        return "Copa de Plata"
+    if "BRONCE" in u:
+        return "Copa de Bronce"
+    if "FASE REGULAR" in u:
+        return "Fase Regular"
+    if is_national:
+        return "Playoff Nacional"
+    return (phase_name or "").title()
+
+
+def build_podiums_payload(
+    club_name: str = "SITAS",
+    conn: sqlite3.Connection | None = None,
+    historical_path: Path | str | None = None,
+) -> dict[str, Any]:
+    """
+    Construye el dataset consolidado para la sección 'Podios Históricos':
+      - `club_podiums`: resultados de SITAS en Apertura, Clausura, Clasificatorio,
+        Ligas Nacionales y Liga Federal (EXCLUYE Argentinos de Selección y Sub 10).
+      - `argentinos`: subsección de Campeonatos Argentinos (Selección Capital Federal)
+        combinando resultados de DB con los convocados de SITAS desde historical_podiums.json.
+    """
+    c = conn or get_db_connection()
+    base_dir = Path(__file__).resolve().parents[2]
+    hist_file = Path(historical_path) if historical_path else (base_dir / "historical_podiums.json")
+
+    manual_data: dict[str, Any] = {"club_podiums": [], "argentinos": []}
+    if hist_file.exists():
+        try:
+            manual_data = json.loads(hist_file.read_text(encoding="utf-8"))
+        except Exception:
+            manual_data = {"club_podiums": [], "argentinos": []}
+
+    tournaments = get_tournaments_list(conn=c)
+    club_entries: list[dict[str, Any]] = []
+    argentino_auto_map: dict[tuple[str, str], dict[str, Any]] = {}
+
+    target_upper = club_name.strip().upper()
+
+    for t_meta in tournaments:
+        t = get_tournament_full_detail(t_meta["id"], conn=c)
+        if not t:
+            continue
+
+        season = str(t.get("season") or "2026")
+        cat = (t.get("category") or "").strip()
+        cat_upper = cat.upper()
+        edition = (t.get("edition") or "").strip()
+        ed_upper = edition.upper()
+        t_name_upper = (t.get("name") or "").upper()
+        phases = t.get("phases") or []
+
+        # 1. Excluir Sub 10 (categoría formativa/recreativa sin tabla competitiva)
+        if cat_upper == "SUB 10" or cat_upper.startswith("SUB 10 "):
+            continue
+
+        # 2. Campeonatos Argentinos -> van exclusivamente a la subsección `argentinos`
+        if "ARGENTINO" in cat_upper or "ARGENTINO" in t_name_upper:
+            clean_cat = cat_upper.replace("ARGENTINO", "").strip()
+            # Buscar la fase de definición de Capital
+            cap_phase = None
+            cap_standing = None
+            for p in phases:
+                if p.get("is_playoff"):
+                    st = next((s for s in p.get("standings", []) if "CAPITAL" in (s.get("club_name") or "").upper()), None)
+                    if st:
+                        cap_phase = p
+                        cap_standing = st
+                        break
+
+            status = "finalizado"
+            position = cap_standing["position"] if cap_standing else None
+            final_detail = ""
+            if cap_phase and cap_standing:
+                br_info = _find_team_last_bracket_match(cap_phase, cap_standing["club_name"])
+                if br_info:
+                    final_detail = _format_bracket_detail(br_info)
+                    if not br_info["played"]:
+                        status = "pendiente"
+                        position = None
+                    elif not br_info["is_finished"]:
+                        status = "en_curso"
+                        position = None
+
+            argentino_auto_map[(season, clean_cat)] = {
+                "season": season,
+                "category": clean_cat,
+                "tournament_id": t["id"],
+                "position": position,
+                "status": status,
+                "final_detail": final_detail,
+                "venue": "",
+                "players": [],
+                "staff": [],
+                "note": "",
+            }
+            continue
+
+        # 3. Torneos del Club (Metropolitanos + Ligas Nacionales / Federal)
+        is_liga_fed = "LIGA FEDERAL" in cat_upper or "LIGA FEDERAL" in t_name_upper
+        is_liga_nac = "LIGA NACIONAL" in cat_upper or "LIGA NACIONAL" in t_name_upper
+        is_national = is_liga_fed or is_liga_nac
+
+        if is_liga_fed:
+            scope = "NACIONAL"
+            competition = "Liga Federal"
+            comp_group = "LIGAS"
+            display_category = cat.replace("LIGA FEDERAL", "").strip().title() or cat
+        elif is_liga_nac:
+            scope = "NACIONAL"
+            competition = "Liga Nacional"
+            comp_group = "LIGAS"
+            display_category = cat.replace("LIGA NACIONAL", "").strip().title() or cat
+        elif "CLAUSURA" in ed_upper:
+            scope = "METRO"
+            competition = "Clausura"
+            comp_group = "CLAUSURA"
+            display_category = cat
+        elif "APERTURA" in ed_upper:
+            scope = "METRO"
+            competition = "Apertura"
+            comp_group = "APERTURA"
+            display_category = cat
+        elif "CLASIFICATORIO" in ed_upper:
+            scope = "METRO"
+            competition = "Clasificatorio"
+            comp_group = "CLASIFICATORIO"
+            display_category = cat
+        else:
+            scope = "METRO"
+            competition = edition or "Torneo"
+            comp_group = "OTROS"
+            display_category = cat
+
+        # Detectar todos los equipos de SITAS en este torneo (ej. SITAS y SITAS B)
+        sitas_teams: list[str] = []
+        for p in phases:
+            for s in p.get("standings", []):
+                cn = (s.get("club_name") or "").strip()
+                if target_upper in cn.upper() and cn not in sitas_teams:
+                    sitas_teams.append(cn)
+
+        for team_name in sitas_teams:
+            # Buscar todas las fases donde aparece este equipo
+            team_phases: list[tuple[dict[str, Any], dict[str, Any]]] = []
+            for p in phases:
+                st = next((s for s in p.get("standings", []) if (s.get("club_name") or "").strip() == team_name), None)
+                if st:
+                    team_phases.append((p, st))
+
+            if not team_phases:
+                continue
+
+            # Elegir la fase decisiva del equipo
+            chosen_phase = None
+            chosen_st = None
+            extra_detail_phase = None
+
+            pos_finales = next(((p, st) for p, st in team_phases if "POSICIONES FINALES" in (p.get("name") or "").upper()), None)
+            if pos_finales:
+                chosen_phase, chosen_st = pos_finales
+                # Buscar también su último playoff para el detalle del partido final
+                playoff_tps = [(p, st) for p, st in team_phases if p.get("is_playoff")]
+                if playoff_tps:
+                    extra_detail_phase = playoff_tps[-1][0]
+            else:
+                # Separar fases finales/copas de fase regular/zonas
+                cup_or_po = [
+                    (p, st)
+                    for p, st in team_phases
+                    if p.get("is_playoff")
+                    or any(w in (p.get("name") or "").upper() for w in ["COPA", "PLAYOFF", "PUESTO"])
+                ]
+                if cup_or_po:
+                    # Si jugó en una fase secundaria (5°-8°, Copa de Plata, Copa de Bronce)
+                    # porque quedó afuera en Cuartos de Copa de Oro / 1°-4°, priorizar la fase secundaria final
+                    secondary = [
+                        (p, st)
+                        for p, st in cup_or_po
+                        if any(w in (p.get("name") or "").upper() for w in ["PLATA", "BRONCE", "5°", "5º", "9°", "9º", "13°", "13º"])
+                    ]
+                    primary = [
+                        (p, st)
+                        for p, st in cup_or_po
+                        if (p, st) not in secondary
+                    ]
+                    if primary and secondary:
+                        p_prim, st_prim = primary[0]
+                        if st_prim["position"] <= 4:
+                            chosen_phase, chosen_st = p_prim, st_prim
+                        else:
+                            chosen_phase, chosen_st = secondary[-1]
+                    elif primary:
+                        chosen_phase, chosen_st = primary[-1]
+                    else:
+                        chosen_phase, chosen_st = secondary[-1]
+                else:
+                    chosen_phase, chosen_st = team_phases[-1]
+
+            phase_name = chosen_phase.get("name") or ""
+            phase_upper = phase_name.upper()
+            cup_label = _pretty_cup_name(phase_name, is_national=is_national)
+            is_secondary_cup = any(w in phase_upper for w in ["PLATA", "BRONCE", "5°", "5º", "9°", "9º", "13°", "13º"])
+
+            status = "finalizado"
+            position: int | None = chosen_st["position"]
+            partial_position: int | None = None
+            detail = ""
+
+            detail_phase = extra_detail_phase or chosen_phase
+            if detail_phase.get("is_playoff") and detail_phase.get("bracket"):
+                br_info = _find_team_last_bracket_match(detail_phase, team_name)
+                if br_info:
+                    detail = _format_bracket_detail(br_info)
+                    if not br_info["is_finished"] and not pos_finales:
+                        status = "en_curso"
+                        partial_position = position
+                        position = None
+                else:
+                    detail = f"{chosen_st['won']} PG - {chosen_st['lost']} PP"
+            else:
+                # Fase todos contra todos (ej. Sub 12 o Copa de Plata/Bronce por Jornadas)
+                p_matches = [
+                    m for m in (chosen_phase.get("matches") or [])
+                    if "descansa" not in (m.get("home_club_name") or "").lower()
+                    and "descansa" not in (m.get("away_club_name") or "").lower()
+                ]
+                all_played = len(p_matches) > 0 and all(m.get("played") for m in p_matches)
+                t_status_lower = (t.get("status") or "").lower()
+                if not all_played and "final" not in t_status_lower:
+                    status = "en_curso"
+                    partial_position = position
+                    position = None
+                    detail = f"{chosen_st['won']} PG - {chosen_st['lost']} PP (en curso)"
+                else:
+                    detail = f"{chosen_st['won']} PG - {chosen_st['lost']} PP"
+
+            # Un podio principal cuenta en el medallero general (excluye Copas de Plata/Bronce
+            # y torneos aún en curso).
+            is_main_podium = (
+                status == "finalizado"
+                and position in (1, 2, 3)
+                and not is_secondary_cup
+            )
+
+            # Si es un segundo equipo (ej. SITAS B), distinguir el nombre en la categoría
+            entry_cat = display_category
+            if team_name.upper().endswith(" B") and not entry_cat.upper().endswith(" B"):
+                entry_cat = f"{display_category} ({team_name})"
+
+            club_entries.append(
+                {
+                    "id": f"auto-{t['id']}-{team_name.lower().replace(' ', '-')}",
+                    "source": "auto",
+                    "tournament_id": t["id"],
+                    "season": season,
+                    "scope": scope,
+                    "competition": competition,
+                    "competition_group": comp_group,
+                    "category": entry_cat,
+                    "raw_category": cat,
+                    "team": team_name,
+                    "cup": cup_label,
+                    "is_secondary_cup": is_secondary_cup,
+                    "position": position,
+                    "partial_position": partial_position,
+                    "status": status,
+                    "detail": detail,
+                    "is_main_podium": is_main_podium,
+                    "note": "",
+                }
+            )
+
+    # 4. Combinar `club_podiums` manuales (años anteriores u overrides)
+    manual_club = manual_data.get("club_podiums") or []
+    club_by_key = {
+        (e["season"], e["competition"].upper(), e["category"].upper()): idx
+        for idx, e in enumerate(club_entries)
+    }
+    for m_idx, m_item in enumerate(manual_club):
+        if not isinstance(m_item, dict) or not m_item.get("season") or not m_item.get("category"):
+            continue
+        m_season = str(m_item["season"])
+        m_comp = str(m_item.get("competition") or "Torneo")
+        m_cat = str(m_item["category"])
+        m_scope = str(m_item.get("scope") or ("NACIONAL" if "LIGA" in m_comp.upper() else "METRO")).upper()
+        m_group = (
+            "LIGAS" if m_scope == "NACIONAL"
+            else ("CLAUSURA" if "CLAUSURA" in m_comp.upper() else ("APERTURA" if "APERTURA" in m_comp.upper() else "OTROS"))
+        )
+        m_cup = m_item.get("cup") or ""
+        m_is_sec = any(w in m_cup.upper() for w in ["PLATA", "BRONCE"])
+        m_pos = m_item.get("position")
+        m_status = m_item.get("status") or "finalizado"
+        m_is_main = m_item.get("is_main_podium")
+        if m_is_main is None:
+            m_is_main = m_status == "finalizado" and m_pos in (1, 2, 3) and not m_is_sec
+
+        merged_entry = {
+            "id": f"manual-{m_season}-{m_idx}",
+            "source": "manual",
+            "tournament_id": None,
+            "season": m_season,
+            "scope": m_scope,
+            "competition": m_comp,
+            "competition_group": m_group,
+            "category": m_cat,
+            "raw_category": m_cat,
+            "team": m_item.get("team") or club_name,
+            "cup": m_cup,
+            "is_secondary_cup": m_is_sec,
+            "position": m_pos,
+            "partial_position": None,
+            "status": m_status,
+            "detail": m_item.get("detail") or "",
+            "is_main_podium": bool(m_is_main),
+            "note": m_item.get("note") or "",
+        }
+        key = (m_season, m_comp.upper(), m_cat.upper())
+        if key in club_by_key:
+            # Override del registro automático manteniendo tournament_id si existía
+            merged_entry["tournament_id"] = club_entries[club_by_key[key]].get("tournament_id")
+            club_entries[club_by_key[key]] = merged_entry
+        else:
+            club_entries.append(merged_entry)
+
+    # Ordenar club_entries: temporada desc, competencia (Ligas -> Clausura -> Apertura -> Clasificatorio), puesto asc
+    comp_order = {"LIGAS": 1, "CLAUSURA": 2, "APERTURA": 3, "CLASIFICATORIO": 4, "OTROS": 5}
+    cat_order = [
+        "MAYORES FEMENINA",
+        "PRIMERA A",
+        "PRIMERA B",
+        "PRIMERA MASCULINO",
+        "SUB 20",
+        "SUB 17",
+        "SUB 17 FLEX",
+        "SUB 14",
+        "SUB 14 FLEX",
+        "SUB 12",
+        "MAXI 30",
+    ]
+
+    def _cat_rank(c_str: str) -> int:
+        cu = (c_str or "").upper()
+        for idx, pref in enumerate(cat_order):
+            if cu == pref:
+                return idx * 2
+        for idx, pref in enumerate(cat_order):
+            if cu.startswith(pref + " ("):
+                return idx * 2 + 1
+        return 999
+
+    club_entries.sort(
+        key=lambda e: (
+            -int(e["season"]) if str(e["season"]).isdigit() else 0,
+            comp_order.get(e["competition_group"], 9),
+            _cat_rank(e["category"]),
+            e["position"] if e["position"] is not None else 50,
+            e["category"],
+        )
+    )
+
+    # 5. Combinar `argentinos` (DB auto + manual players/staff/overrides + años históricos)
+    argentinos_list: list[dict[str, Any]] = []
+    seen_arg_keys: set[tuple[str, str]] = set()
+
+    for m_arg in manual_data.get("argentinos") or []:
+        if not isinstance(m_arg, dict) or not m_arg.get("season") or not m_arg.get("category"):
+            continue
+        a_season = str(m_arg["season"])
+        a_cat = str(m_arg["category"]).strip().upper()
+        key = (a_season, a_cat)
+        seen_arg_keys.add(key)
+
+        auto = argentino_auto_map.get(key)
+        pos = m_arg.get("position") if m_arg.get("position") is not None else (auto["position"] if auto else None)
+        final_det = m_arg.get("final_detail") if m_arg.get("final_detail") else (auto["final_detail"] if auto else "")
+        if m_arg.get("position") is not None:
+            a_status = m_arg.get("status") or "finalizado"
+        else:
+            a_status = auto["status"] if auto else (m_arg.get("status") or "finalizado")
+
+        argentinos_list.append(
+            {
+                "season": a_season,
+                "category": a_cat,
+                "tournament_id": auto["tournament_id"] if auto else None,
+                "position": pos,
+                "status": a_status,
+                "final_detail": final_det,
+                "venue": m_arg.get("venue") or "",
+                "players": m_arg.get("players") or [],
+                "staff": m_arg.get("staff") or [],
+                "note": m_arg.get("note") or "",
+            }
+        )
+
+    for key, auto in argentino_auto_map.items():
+        if key not in seen_arg_keys:
+            argentinos_list.append(auto)
+
+    arg_cat_order = {"MAYORES FEMENINO": 1, "MAYORES MASCULINO": 2, "SUB 17": 3, "SUB 14": 4}
+    argentinos_list.sort(
+        key=lambda a: (
+            -int(a["season"]) if str(a["season"]).isdigit() else 0,
+            arg_cat_order.get(a["category"].upper(), 99),
+            a["category"],
+        )
+    )
+
+    seasons_available = sorted(
+        {str(e["season"]) for e in club_entries} | {str(a["season"]) for a in argentinos_list},
+        reverse=True,
+    )
+
+    return {
+        "club": club_name,
+        "seasons": seasons_available,
+        "club_podiums": club_entries,
+        "argentinos": argentinos_list,
+    }
+
+
+def export_podiums_for_frontend(
+    output_path: Path | str = "web/podiums.json",
+    club_name: str = "SITAS",
+    conn: sqlite3.Connection | None = None,
+) -> Path:
+    """
+    Genera web/podiums.json combinando resultados de la DB + historical_podiums.json.
+    """
+    c = conn or get_db_connection()
+    payload = build_podiums_payload(club_name=club_name, conn=c)
+    out_file = Path(output_path)
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    out_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+    return out_file
+
+
 def export_all_static_data(
     web_dir: Path | str = "web",
     club_name: str = "SITAS",
     conn: sqlite3.Connection | None = None,
 ) -> dict[str, Path]:
     """
-    Exporta todo el dataset estático (data.json, upcoming.json, posts.json)
+    Exporta todo el dataset estático (data.json, upcoming.json, posts.json, carousel.json, podiums.json)
     para despliegue directo en GitHub Pages sin necesidad de backend en vivo.
     """
     base_web = Path(web_dir)
     c = conn or get_db_connection()
     return {
         "data": export_data_for_frontend(base_web / "data.json", club_name=club_name, conn=c),
+        "podiums": export_podiums_for_frontend(base_web / "podiums.json", club_name=club_name, conn=c),
         "upcoming": export_upcoming_for_frontend(base_web / "upcoming.json", conn=c),
         "posts": export_posts_for_frontend(base_web / "posts.json", conn=c),
         "carousel": export_carousel_for_frontend(base_web / "carousel.json", conn=c),

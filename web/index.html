@@ -123,6 +123,7 @@
       <nav class="nav-links">
         <a href="#section-upcoming" class="nav-link"><i data-lucide="calendar-clock"></i> Próxima Fecha</a>
         <a href="#section-tournaments" class="nav-link active"><i data-lucide="shield"></i> Torneos</a>
+        <a href="#section-podiums" class="nav-link"><i data-lucide="award"></i> Podios</a>
         <a href="#section-streams" class="nav-link"><i data-lucide="video"></i> En Vivo <span class="nav-live-dot" title="Transmisiones en vivo"></span></a>
         <a href="#section-carousel" class="nav-link"><i data-lucide="camera"></i> Galería</a>
         <a href="#section-news" class="nav-link"><i data-lucide="newspaper"></i> Noticias</a>
@@ -440,6 +441,125 @@
         </div>
       </section>
     </div>
+
+    <!-- SECCIÓN: PODIOS HISTÓRICOS Y SELECCIÓN CAPITAL -->
+    <section class="podiums-section" id="section-podiums" aria-label="Podios Históricos de SITAS">
+      <div class="section-heading">
+        <div class="heading-title-wrap">
+          <span class="heading-badge podiums-badge">🏆 RESULTADOS HISTÓRICOS</span>
+          <h2>Podios Históricos de SITAS</h2>
+          <p class="heading-desc">Resultados de todas nuestras categorías en Torneos Metropolitanos (Apertura y Clausura) y Ligas Nacionales y Federales.</p>
+        </div>
+        <div class="heading-action-wrap">
+          <a href="#subsection-argentinos" class="btn-jump-argentinos" title="Ir a Campeonatos Argentinos de Selección">
+            <span class="arg-flag-dot" aria-hidden="true">🇦🇷</span>
+            <span>Selección Capital (Argentinos)</span>
+            <i data-lucide="arrow-down" style="width: 15px; height: 15px;"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Medallero Resumen del Club (excluye Argentinos y finales en curso) -->
+      <div class="podiums-medals-strip" id="podiums-medals-strip" aria-label="Medallero histórico del club">
+        <div class="medal-kpi-card gold-card">
+          <div class="medal-kpi-icon">🥇</div>
+          <div class="medal-kpi-info">
+            <span class="medal-kpi-num" id="podium-count-gold">0</span>
+            <span class="medal-kpi-label">Campeonatos (1°)</span>
+          </div>
+        </div>
+        <div class="medal-kpi-card silver-card">
+          <div class="medal-kpi-icon">🥈</div>
+          <div class="medal-kpi-info">
+            <span class="medal-kpi-num" id="podium-count-silver">0</span>
+            <span class="medal-kpi-label">Subcampeonatos (2°)</span>
+          </div>
+        </div>
+        <div class="medal-kpi-card bronze-card">
+          <div class="medal-kpi-icon">🥉</div>
+          <div class="medal-kpi-info">
+            <span class="medal-kpi-num" id="podium-count-bronze">0</span>
+            <span class="medal-kpi-label">Terceros Puestos (3°)</span>
+          </div>
+        </div>
+        <div class="medal-kpi-card total-card">
+          <div class="medal-kpi-icon"><i data-lucide="trophy" style="width: 24px; height: 24px;"></i></div>
+          <div class="medal-kpi-info">
+            <span class="medal-kpi-num" id="podium-count-total">0</span>
+            <span class="medal-kpi-label">Podios Oficiales</span>
+            <span class="medal-kpi-sub" id="podium-live-note"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros y Selector de Vista de Podios del Club -->
+      <div class="podiums-filters-bar">
+        <div class="podiums-filter-group">
+          <span class="podiums-filter-label">Temporada</span>
+          <div class="podiums-pills" id="podiums-season-pills" role="tablist" aria-label="Filtrar por temporada">
+            <!-- Dinámico -->
+          </div>
+        </div>
+
+        <div class="podiums-filter-group">
+          <span class="podiums-filter-label">Vista</span>
+          <div class="podiums-view-switcher" id="podiums-view-switcher" role="tablist" aria-label="Modo de visualización">
+            <button type="button" class="podium-view-btn active" data-view="matrix" role="tab" aria-selected="true">
+              <i data-lucide="layout-grid" style="width:14px;height:14px;"></i> Cuadro por Categoría
+            </button>
+            <button type="button" class="podium-view-btn" data-view="list" role="tab" aria-selected="false">
+              <i data-lucide="table-2" style="width:14px;height:14px;"></i> Lista Detallada
+            </button>
+          </div>
+        </div>
+
+        <div class="podiums-filter-controls">
+          <select id="podiums-comp-select" class="podiums-select" aria-label="Filtrar por competencia">
+            <option value="ALL">Todos los torneos</option>
+            <option value="APERTURA">Apertura</option>
+            <option value="CLAUSURA">Clausura</option>
+            <option value="LIGAS">Ligas Nacionales / Federal</option>
+            <option value="CLASIFICATORIO">Clasificatorio</option>
+          </select>
+
+          <select id="podiums-category-select" class="podiums-select" aria-label="Filtrar por categoría">
+            <option value="ALL">Todas las categorías</option>
+          </select>
+
+          <div class="toggle-control podiums-toggle">
+            <label class="switch">
+              <input type="checkbox" id="podiums-only-top3">
+              <span class="slider round"></span>
+            </label>
+            <span class="toggle-label">Solo podios (1° a 3°)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenedor de Tablas de Resultados del Club -->
+      <div class="podiums-club-container" id="podiums-club-container">
+        <div class="podiums-empty-state">
+          <i data-lucide="trophy" style="width: 32px; height: 32px;"></i>
+          <p>Cargando podios históricos...</p>
+        </div>
+      </div>
+
+      <!-- SUBSECCIÓN: CAMPEONATOS ARGENTINOS DE SELECCIÓN (CAPITAL FEDERAL) -->
+      <div class="argentinos-subsection" id="subsection-argentinos" aria-label="Campeonatos Argentinos — Selección de Capital Federal">
+        <div class="argentinos-header">
+          <div class="argentinos-header-text">
+            <span class="argentinos-badge">🇦🇷 ORGULLO SITAS EN LA SELECCIÓN</span>
+            <h3>Campeonatos Argentinos — Selección de Capital Federal</h3>
+            <p>Resultados finales de Capital Federal y reconocimiento a las jugadoras, jugadores y cuerpo técnico de SITAS convocados en cada categoría.</p>
+          </div>
+          <div class="argentinos-season-pill" id="argentinos-season-indicator">Temporada 2026</div>
+        </div>
+
+        <div class="argentinos-table-wrap" id="podiums-argentinos-grid">
+          <!-- Injected dynamically via JS from podiums.json -->
+        </div>
+      </div>
+    </section>
 
     <!-- SECCIÓN: TRANSMISIONES EN VIVO Y YOUTUBE -->
     <section class="streams-section" id="section-streams" aria-label="Transmisiones y Partidos en Vivo de SITAS">

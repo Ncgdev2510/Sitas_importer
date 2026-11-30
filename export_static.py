@@ -68,6 +68,8 @@ def main():
             extra_info = f"({upcoming_count} partidos programados)"
         elif key == "carousel":
             extra_info = f"({carousel_count} fotos en carrusel)"
+        elif key == "podiums":
+            extra_info = "(podios históricos y selección)"
         print(f"    - {path.name:<16} -> {size_kb:>7} KB  {extra_info}")
 
     if streams_path.exists():

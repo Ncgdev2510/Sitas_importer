@@ -323,10 +323,13 @@ def compute_playoff_phase_standings(
     for r in rows:
         r["goal_diff"] = r["goals_for"] - r["goals_against"]
 
+    from infrastructure.clupik.parser import get_phase_start_position
+
     rank_idx = {k: i for i, k in enumerate(FINAL_RANKING_ORDER)}
     rows.sort(key=lambda r: rank_idx.get(r["key"], 99))
-    for idx, r in enumerate(rows, start=1):
-        r["position"] = idx
+    start_pos = get_phase_start_position(phase_name)
+    for idx, r in enumerate(rows):
+        r["position"] = start_pos + idx
     return rows
 
 

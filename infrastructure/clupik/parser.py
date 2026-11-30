@@ -370,101 +370,322 @@ def parse_playoff_bracket(
     return matches, {"rounds": rounds_data}
 
 
+def classify_playoff_round(round_str: str) -> tuple[str, int]:
+    """
+    Clasifica el nombre de una ronda eliminatoria en (tipo, parámetro).
+    Verifica primero rondas previas (octavos, cuartos, semifinal) antes de 'final'
+    para evitar que 'Cuartos de final' o 'Semifinal' matcheen como 'Final'.
+    """
+    r = (round_str or "").lower().strip()
+    if not r or r.startswith("jornada") or r.startswith("fecha") or r.startswith("ronda"):
+        return ("other", 0)
+
+    if re.search(r"\b32\b", r):
+        return ("early", 5)
+    if re.search(r"\b16\b", r) or "diecis" in r:
+        return ("early", 10)
+    if "octav" in r:
+        return ("early", 20)
+    if "cuart" in r and "puesto" not in r:
+        return ("quarterfinal", 40)
+    if "semi" in r:
+        return ("semifinal", 60)
+
+    if any(
+        k in r
+        for k in [
+            "tercer",
+            "tercero",
+            "bronce",
+            "cuarto puesto",
+            "4to puesto",
+            "4° puesto",
+            "4º puesto",
+        ]
+    ) or re.search(r"(?<!\d)3\s*(?:er|°|º|ro)\b", r):
+        return ("third_place", 3)
+
+    if "final" in r:
+        return ("final", 1)
+
+    m = re.search(r"\b(\d+)\s*[°ºo]?(?:\s*puesto)?\b", r)
+    if m and ("puesto" in r or "°" in r or "º" in r):
+        return ("placement", int(m.group(1)))
+    if "quint" in r:
+        return ("placement", 5)
+    if "sept" in r or "sépt" in r:
+        return ("placement", 7)
+    if "noven" in r:
+        return ("placement", 9)
+
+    return ("other", 0)
+
+
+def has_knockout_rounds(matches: list[Match] | list[dict]) -> bool:
+    """Retorna True si los partidos contienen rondas eliminatorias reales (no solo Jornada N)."""
+    for m in matches:
+        r_name = m.get("round_name") if isinstance(m, dict) else getattr(m, "round_name", None)
+        if classify_playoff_round(r_name or "")[0] != "other":
+            return True
+    return False
+
+
+def get_phase_start_position(phase_name: str) -> int:
+    """
+    Si la fase define un rango explícito de puestos (ej. '5º - 8º PUESTO',
+    'PLAYOFF 9º - 12º', 'PUESTOS 13° - 16°'), retorna el puesto inicial (5, 9, 13).
+    Para Copas (Oro/Plata/Bronce) o fases sin rango, retorna 1.
+    """
+    m = re.search(r"\b(\d+)\s*[°ºo]?\s*[-–]\s*(\d+)\s*[°ºo]?\b", phase_name or "")
+    if m:
+        start_pos = int(m.group(1))
+        if start_pos >= 1:
+            return start_pos
+    return 1
+
+
 def generate_playoff_standings(
     matches: list[Match],
     tournament_id: int,
     phase_id: int,
     phase_name: str,
+    bracket_dict: dict | None = None,
 ) -> list[Standing]:
     """
-    Calcula tabla de posiciones a partir de los partidos del cuadro eliminatorio.
-    Determina campeón, subcampeón, 3er/4to puesto y clasificados a rondas avanzadas.
+    Calcula la tabla de posiciones de una fase eliminatoria (playoff / copas / puestos)
+    respetando la instancia alcanzada y el ganador real de cada serie (al mejor de 3 o partido único).
     """
     clubs_map: dict[str, Club] = {}
     stats: dict[str, dict] = {}
-    round_weight = {
-        "final": 100,
-        "tercer": 80,
-        "semi": 60,
-        "cuart": 40,
-        "octav": 20,
-    }
 
     def _is_real_club(name: str) -> bool:
-        n = name.lower().strip()
-        if not n or "ganador" in n or "sin equipo" in n or "por definir" in n:
+        n = (name or "").lower().strip()
+        if (
+            not n
+            or "ganador" in n
+            or "perdedor" in n
+            or "sin equipo" in n
+            or "por definir" in n
+            or "descansa" in n
+        ):
             return False
         return True
 
-    def _get_weight(round_str: str) -> int:
-        r = round_str.lower()
-        for k, w in round_weight.items():
-            if k in r:
-                return w
-        return 10
+    def _ensure_club(club: Club) -> str | None:
+        if not club or not _is_real_club(club.name):
+            return None
+        name = club.name.strip()
+        if name not in stats:
+            clubs_map[name] = club
+            stats[name] = {
+                "played": 0,
+                "won": 0,
+                "lost": 0,
+                "points": 0,
+                "gf": 0,
+                "ga": 0,
+            }
+        return name
 
-    for m in matches:
-        for club, score, opp_score in [
-            (m.home_club, m.home_score, m.away_score),
-            (m.away_club, m.away_score, m.home_score),
-        ]:
-            if not _is_real_club(club.name):
+    # 1. Construir series y estadísticas: si hay bracket_dict con rondas, es la fuente
+    # más confiable (tiene nombres reales de clubes ya resueltos, no placeholders).
+    series_map: dict[tuple[str, frozenset[str]], dict] = {}
+    has_bracket_rounds = bool(bracket_dict and isinstance(bracket_dict, dict) and bracket_dict.get("rounds"))
+
+    def _record_game_stats(h_name: str | None, a_name: str | None, hs: int | None, as_: int | None, played: bool) -> None:
+        if not (played and hs is not None and as_ is not None):
+            return
+        for name, score, opp_score in [(h_name, hs, as_), (a_name, as_, hs)]:
+            if not name:
                 continue
-            name = club.name.strip()
-            if name not in stats:
-                clubs_map[name] = club
-                stats[name] = {
-                    "played": 0,
-                    "won": 0,
-                    "lost": 0,
-                    "points": 0,
-                    "gf": 0,
-                    "ga": 0,
-                    "max_weight": 0,
-                    "champion": False,
-                    "runner_up": False,
-                    "third": False,
-                    "fourth": False,
-                }
+            stats[name]["played"] += 1
+            stats[name]["gf"] += score
+            stats[name]["ga"] += opp_score
+            if score > opp_score:
+                stats[name]["won"] += 1
+                stats[name]["points"] += 2
+            else:
+                stats[name]["lost"] += 1
+                stats[name]["points"] += 1
 
-            w = _get_weight(m.round_name or "")
-            if w > stats[name]["max_weight"]:
-                stats[name]["max_weight"] = w
+    if has_bracket_rounds:
+        for r in bracket_dict.get("rounds", []):
+            r_name = (r.get("round_name") or "").strip()
+            for mu in r.get("matches", []):
+                hc = mu.get("home_club") or {}
+                ac = mu.get("away_club") or {}
+                hn = _ensure_club(Club(clupik_id=hc.get("clupik_id"), name=(hc.get("name") or "").strip()))
+                an = _ensure_club(Club(clupik_id=ac.get("clupik_id"), name=(ac.get("name") or "").strip()))
 
-            if m.played and score is not None and opp_score is not None:
-                stats[name]["played"] += 1
-                stats[name]["gf"] += score
-                stats[name]["ga"] += opp_score
-                if score > opp_score:
-                    stats[name]["won"] += 1
-                    stats[name]["points"] += 2
-                    if "final" in (m.round_name or "").lower() and "tercer" not in (m.round_name or "").lower():
-                        stats[name]["champion"] = True
-                    elif "tercer" in (m.round_name or "").lower():
-                        stats[name]["third"] = True
-                else:
-                    stats[name]["lost"] += 1
-                    stats[name]["points"] += 1
-                    if "final" in (m.round_name or "").lower() and "tercer" not in (m.round_name or "").lower():
-                        stats[name]["runner_up"] = True
-                    elif "tercer" in (m.round_name or "").lower():
-                        stats[name]["fourth"] = True
+                br_games = mu.get("games") or []
+                if br_games:
+                    for g in br_games:
+                        _record_game_stats(hn, an, g.get("home_score"), g.get("away_score"), bool(g.get("played")))
+                elif mu.get("played"):
+                    _record_game_stats(hn, an, mu.get("home_score"), mu.get("away_score"), True)
+
+                if hn and an:
+                    pair_key = (r_name.lower(), frozenset([hn, an]))
+                    if pair_key not in series_map:
+                        series_map[pair_key] = {
+                            "round_name": r_name,
+                            "teams": [hn, an],
+                            "games": [],
+                            "total_slots": 0,
+                            "explicit_winner": None,
+                        }
+                    entry = series_map[pair_key]
+                    if len(br_games) > entry["total_slots"]:
+                        entry["total_slots"] = len(br_games)
+                    if hc.get("is_winner") or mu.get("series_winner") == "home":
+                        entry["explicit_winner"] = hn
+                    elif ac.get("is_winner") or mu.get("series_winner") == "away":
+                        entry["explicit_winner"] = an
+
+                    if br_games:
+                        for g in br_games:
+                            entry["games"].append(
+                                {
+                                    "home": hn,
+                                    "away": an,
+                                    "home_score": g.get("home_score"),
+                                    "away_score": g.get("away_score"),
+                                    "played": bool(g.get("played")),
+                                }
+                            )
+                    else:
+                        entry["total_slots"] = max(entry["total_slots"], 1)
+                        entry["games"].append(
+                            {
+                                "home": hn,
+                                "away": an,
+                                "home_score": mu.get("home_score"),
+                                "away_score": mu.get("away_score"),
+                                "played": bool(mu.get("played")),
+                            }
+                        )
+    else:
+        for m in matches:
+            h_name = _ensure_club(m.home_club)
+            a_name = _ensure_club(m.away_club)
+            _record_game_stats(h_name, a_name, m.home_score, m.away_score, bool(m.played))
+
+            if h_name and a_name:
+                r_name = (m.round_name or "").strip()
+                pair_key = (r_name.lower(), frozenset([h_name, a_name]))
+                if pair_key not in series_map:
+                    series_map[pair_key] = {
+                        "round_name": r_name,
+                        "teams": [h_name, a_name],
+                        "games": [],
+                        "total_slots": 0,
+                        "explicit_winner": None,
+                    }
+                series_map[pair_key]["total_slots"] += 1
+                series_map[pair_key]["games"].append(
+                    {
+                        "home": h_name,
+                        "away": a_name,
+                        "home_score": m.home_score,
+                        "away_score": m.away_score,
+                        "played": bool(m.played),
+                    }
+                )
+
+    # 3. Analizar qué rondas de definición existen en esta fase
+    round_kinds = [classify_playoff_round(s["round_name"]) for s in series_map.values()]
+    has_final = any(k == "final" for k, _ in round_kinds)
+    placement_nums = sorted({p for k, p in round_kinds if k == "placement"})
+
+    def _round_tiers(round_name: str) -> tuple[int, float, float, float]:
+        """Retorna (stage_priority, win_tier, ongoing_tier, lose_tier)."""
+        kind, param = classify_playoff_round(round_name)
+        if kind == "final":
+            return (100, 1.0, 1.5, 2.0)
+        if kind == "third_place":
+            return (100, 3.0, 3.5, 4.0)
+        if kind == "placement":
+            if not has_final and param in placement_nums:
+                idx = placement_nums.index(param)
+                base = idx * 2 + 1
+                return (100, float(base), base + 0.5, float(base + 1))
+            return (100, float(param), param + 0.5, float(param + 1))
+        if kind == "semifinal":
+            return (60, 1.8, 2.5, 3.8)
+        if kind == "quarterfinal":
+            return (40, 4.5, 5.0, 6.0)
+        if kind == "early":
+            return (20, 6.5, 6.8, 7.0)
+        return (10, 9.0, 9.5, 10.0)
+
+    # 4. Evaluar cada serie y asignar a cada club su resultado en su instancia más alta
+    # best_stage[club] = (stage_priority, tier, series_wins, series_diff)
+    best_stage: dict[str, tuple[int, float, int, int]] = {}
+
+    for entry in series_map.values():
+        t1, t2 = entry["teams"][0], entry["teams"][1]
+        stage_prio, win_tier, ongoing_tier, lose_tier = _round_tiers(entry["round_name"])
+
+        wins = {t1: 0, t2: 0}
+        diff = {t1: 0, t2: 0}
+        played_count = 0
+
+        for g in entry["games"]:
+            if g["played"] and g["home_score"] is not None and g["away_score"] is not None:
+                played_count += 1
+                h, a = g["home"], g["away"]
+                hs, as_ = g["home_score"], g["away_score"]
+                diff[h] = diff.get(h, 0) + (hs - as_)
+                diff[a] = diff.get(a, 0) + (as_ - hs)
+                if hs > as_:
+                    wins[h] = wins.get(h, 0) + 1
+                elif as_ > hs:
+                    wins[a] = wins.get(a, 0) + 1
+
+        winner = entry["explicit_winner"]
+        if winner is None and played_count > 0:
+            total_slots = max(entry["total_slots"], len(entry["games"]))
+            if total_slots <= 1:
+                if wins[t1] > wins[t2]:
+                    winner = t1
+                elif wins[t2] > wins[t1]:
+                    winner = t2
+            else:
+                wins_needed = 2 if total_slots >= 3 else (total_slots // 2 + 1)
+                if wins[t1] >= wins_needed:
+                    winner = t1
+                elif wins[t2] >= wins_needed:
+                    winner = t2
+
+        for team in (t1, t2):
+            if winner == team:
+                tier = win_tier
+            elif winner is not None:
+                tier = lose_tier
+            else:
+                tier = ongoing_tier
+
+            candidate = (stage_prio, tier, wins[team], diff[team])
+            prev = best_stage.get(team)
+            if prev is None:
+                best_stage[team] = candidate
+            elif stage_prio > prev[0]:
+                best_stage[team] = candidate
+            elif stage_prio == prev[0] and tier < prev[1]:
+                best_stage[team] = candidate
 
     def _sort_key(item):
         name, st = item
-        podium = 10
-        if st["champion"]:
-            podium = 1
-        elif st["runner_up"]:
-            podium = 2
-        elif st["third"]:
-            podium = 3
-        elif st["fourth"]:
-            podium = 4
+        stage_info = best_stage.get(name)
+        if stage_info:
+            _, tier, s_wins, s_diff = stage_info
+        else:
+            tier, s_wins, s_diff = 10.0, 0, 0
 
         return (
-            podium,
-            -st["max_weight"],
+            tier,
+            -s_wins,
+            -s_diff,
             -st["points"],
             -(st["gf"] - st["ga"]),
             -st["gf"],
@@ -472,14 +693,15 @@ def generate_playoff_standings(
         )
 
     sorted_clubs = sorted(stats.items(), key=_sort_key)
+    start_pos = get_phase_start_position(phase_name)
     standings: list[Standing] = []
-    for pos, (name, st) in enumerate(sorted_clubs, start=1):
+    for idx, (name, st) in enumerate(sorted_clubs):
         standings.append(
             Standing(
                 tournament_id=tournament_id,
                 phase_id=phase_id,
                 phase_name=phase_name,
-                position=pos,
+                position=start_pos + idx,
                 club=clubs_map[name],
                 played=st["played"],
                 won=st["won"],
@@ -544,8 +766,8 @@ def parse_standings(html: str, tournament_id: int, phase_id: int, phase_name: st
 
     # Caso 2: Cuadro de Playoff / Eliminatorias (.playoff-viewer)
     if is_playoff_phase(html):
-        matches, _ = parse_playoff_bracket(html, tournament_id, phase_id, phase_name)
-        return generate_playoff_standings(matches, tournament_id, phase_id, phase_name)
+        matches, bracket_dict = parse_playoff_bracket(html, tournament_id, phase_id, phase_name)
+        return generate_playoff_standings(matches, tournament_id, phase_id, phase_name, bracket_dict=bracket_dict)
 
     return standings
 
