@@ -145,25 +145,23 @@
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="container main-layout">
+  <!-- SECCIÓN HERO INSTITUCIONAL FULL-WIDTH (Preparado para Video MP4) -->
+  <section class="hero-block" id="hero-banner" aria-label="Presentación oficial de SITAS Cestoball">
+    <!-- Imagen de fondo actual (preparado para futuro video mp4) -->
+    <div class="hero-media-backdrop" aria-hidden="true">
+      <img src="assets/hero_bg.jpg" alt="" class="hero-img-bg" loading="eager">
+      <!-- 
+      Para activar el video de fondo:
+      1. Guarda tu archivo mp4 como assets/hero_video.mp4
+      2. Reemplaza la etiqueta <img> superior por el siguiente <video>:
+      <video class="hero-video-bg" autoplay muted loop playsinline poster="assets/hero_bg.jpg">
+        <source src="assets/hero_video.mp4" type="video/mp4">
+      </video>
+      -->
+      <div class="hero-overlay-gradient"></div>
+    </div>
 
-    <!-- SECCIÓN HERO INSTITUCIONAL (Protagonista con H1 y Preparado para Video MP4) -->
-    <header class="hero-block" id="hero-banner" aria-label="Presentación oficial de SITAS Cestoball">
-      <!-- Media Backdrop para el futuro video mp4 -->
-      <div class="hero-media-backdrop" aria-hidden="true">
-        <!-- 
-        Para activar el video de fondo:
-        1. Guarda tu archivo mp4 como assets/hero_video.mp4
-        2. Descomenta la siguiente etiqueta <video>:
-        <video class="hero-video-bg" autoplay muted loop playsinline poster="assets/og-image.jpg">
-          <source src="assets/hero_video.mp4" type="video/mp4">
-        </video>
-        -->
-        <div class="hero-overlay-gradient"></div>
-        <div class="hero-glow-accent"></div>
-      </div>
-
+    <div class="container hero-container">
       <div class="hero-body">
         <!-- Badge Oficial de la Federación -->
         <div class="hero-badge-wrap">
@@ -200,7 +198,11 @@
           </a>
         </div>
       </div>
-    </header>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container main-layout">
 
     <!-- SECCIÓN 1: PRÓXIMA FECHA / CRONOGRAMA SEMANAL -->
     <section class="upcoming-section" id="section-upcoming" aria-label="Próximos partidos del fin de semana">
