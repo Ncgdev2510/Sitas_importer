@@ -436,7 +436,7 @@ def get_phase_start_position(phase_name: str) -> int:
     'PLAYOFF 9º - 12º', 'PUESTOS 13° - 16°'), retorna el puesto inicial (5, 9, 13).
     Para Copas (Oro/Plata/Bronce) o fases sin rango, retorna 1.
     """
-    m = re.search(r"\b(\d+)\s*[°ºo]?\s*[-–]\s*(\d+)\s*[°ºo]?\b", phase_name or "")
+    m = re.search(r"\b(\d+)\s*[°ºoª]?\s*[-–]\s*(\d+)\s*[°ºoª]?\b", phase_name or "")
     if m:
         start_pos = int(m.group(1))
         if start_pos >= 1:

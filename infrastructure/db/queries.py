@@ -764,12 +764,25 @@ def build_podiums_payload(
         m_comp = str(m_item.get("competition") or "Torneo")
         m_cat = str(m_item["category"])
         m_scope = str(m_item.get("scope") or ("NACIONAL" if "LIGA" in m_comp.upper() else "METRO")).upper()
-        m_group = (
-            "LIGAS" if m_scope == "NACIONAL"
-            else ("CLAUSURA" if "CLAUSURA" in m_comp.upper() else ("APERTURA" if "APERTURA" in m_comp.upper() else "OTROS"))
-        )
+        m_comp_u = m_comp.upper()
+        if m_scope == "NACIONAL":
+            m_group = "LIGAS"
+        elif "CLAUSURA" in m_comp_u:
+            m_group = "CLAUSURA"
+        elif "APERTURA" in m_comp_u:
+            m_group = "APERTURA"
+        elif "CLASIFICATORIO" in m_comp_u:
+            m_group = "CLASIFICATORIO"
+        elif "TRANSICI" in m_comp_u:
+            m_group = "TRANSICION"
+        elif "ANUAL" in m_comp_u:
+            m_group = "ANUAL"
+        elif "BEACH" in m_comp_u:
+            m_group = "BEACH"
+        else:
+            m_group = "OTROS"
         m_cup = m_item.get("cup") or ""
-        m_is_sec = any(w in m_cup.upper() for w in ["PLATA", "BRONCE"])
+        m_is_sec = any(w in m_cup.upper() for w in ["PLATA", "BRONCE", "5°", "5º", "9°", "9º", "13°", "13º"])
         m_pos = m_item.get("position")
         m_status = m_item.get("status") or "finalizado"
         m_is_main = m_item.get("is_main_podium")
@@ -804,8 +817,17 @@ def build_podiums_payload(
         else:
             club_entries.append(merged_entry)
 
-    # Ordenar club_entries: temporada desc, competencia (Ligas -> Clausura -> Apertura -> Clasificatorio), puesto asc
-    comp_order = {"LIGAS": 1, "CLAUSURA": 2, "APERTURA": 3, "CLASIFICATORIO": 4, "OTROS": 5}
+    # Ordenar club_entries: temporada desc, competencia, categoría, puesto asc
+    comp_order = {
+        "LIGAS": 1,
+        "CLAUSURA": 2,
+        "APERTURA": 3,
+        "ANUAL": 4,
+        "TRANSICION": 5,
+        "CLASIFICATORIO": 6,
+        "BEACH": 7,
+        "OTROS": 8,
+    }
     cat_order = [
         "MAYORES FEMENINA",
         "PRIMERA A",

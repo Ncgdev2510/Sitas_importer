@@ -2014,19 +2014,25 @@ async function loadPodiumsSection() {
   function normalizeMatrixCategoryKey(entryOrCat) {
     if (entryOrCat && typeof entryOrCat === 'object') {
       const compU = String(entryOrCat.competition || '').toUpperCase();
-      const rawU = String(entryOrCat.raw_category || entryOrCat.category || '').toUpperCase();
-      if (compU.includes('FEDERAL') || rawU.includes('FEDERAL')) {
+      const rawU = String(entryOrCat.raw_category || entryOrCat.category || '').toUpperCase().replace(/["']/g, '');
+      if (compU.includes('FEDERAL') || rawU.includes('FEDERAL') || /\bMAYORES\s+B\b/.test(rawU)) {
         return 'PRIMERA B';
       }
-      const catU = String(entryOrCat.category || '').trim().toUpperCase();
-      if (catU === 'MAYORES FEMENINA' || catU === 'MAYORES FEMENINO') {
+      const catU = String(entryOrCat.category || '').trim().toUpperCase().replace(/["']/g, '');
+      if (catU === 'MAYORES FEMENINA' || catU === 'MAYORES FEMENINO' || catU === 'MAYORES A' || catU === 'MAYORES') {
         return 'PRIMERA A';
       }
+      if (catU.includes('CADET')) return 'SUB 17';
+      if (catU.includes('INFANTIL')) return 'SUB 14';
+      if (catU === 'MINI') return 'SUB 12';
       return catU;
     }
-    const u = String(entryOrCat || '').trim().toUpperCase();
-    if (u.includes('FEDERAL')) return 'PRIMERA B';
-    if (u === 'MAYORES FEMENINA' || u === 'MAYORES FEMENINO') return 'PRIMERA A';
+    const u = String(entryOrCat || '').trim().toUpperCase().replace(/["']/g, '');
+    if (u.includes('FEDERAL') || /\bMAYORES\s+B\b/.test(u)) return 'PRIMERA B';
+    if (u === 'MAYORES FEMENINA' || u === 'MAYORES FEMENINO' || u === 'MAYORES A' || u === 'MAYORES') return 'PRIMERA A';
+    if (u.includes('CADET')) return 'SUB 17';
+    if (u.includes('INFANTIL')) return 'SUB 14';
+    if (u === 'MINI') return 'SUB 12';
     return u;
   }
 
@@ -2069,7 +2075,8 @@ async function loadPodiumsSection() {
       return `<span class="podium-meta-tag tag-nacional">${escapeHtml(entry.competition)}</span>`;
     }
     if (showCompIfClasif && entry.competition_group === 'CLASIFICATORIO') {
-      return `<span class="podium-meta-tag tag-oro">Clasificatorio</span>`;
+      const compLabel = entry.competition && entry.competition.length > 14 ? entry.competition : (entry.cup && entry.cup.toUpperCase().includes('CLASIF') ? entry.cup : entry.competition || 'Clasificatorio');
+      return `<span class="podium-meta-tag tag-oro">${escapeHtml(compLabel)}</span>`;
     }
     if (cupU.includes('ORO')) {
       return `<span class="podium-meta-tag tag-oro">Copa de Oro</span>`;
@@ -2153,12 +2160,35 @@ async function loadPodiumsSection() {
       });
     }
 
-    if (compSelectEl && !compSelectEl._podiumBound) {
-      compSelectEl._podiumBound = true;
-      compSelectEl.addEventListener('change', () => {
-        podiumState.compGroup = compSelectEl.value;
-        renderAll();
-      });
+    if (compSelectEl) {
+      const seasonClubs = allClub.filter((e) => String(e.season) === String(podiumState.season));
+      const COMP_LABELS = {
+        APERTURA: 'Apertura',
+        CLAUSURA: 'Clausura',
+        ANUAL: 'Torneo Anual',
+        TRANSICION: 'Torneo Transición',
+        LIGAS: 'Ligas Nacionales / Federal',
+        CLASIFICATORIO: 'Clasificatorio',
+        BEACH: 'Beach Cesto',
+        OTROS: 'Otros',
+      };
+      const availableGroups = Object.keys(COMP_LABELS).filter((g) => seasonClubs.some((e) => e.competition_group === g));
+      if (podiumState.compGroup !== 'ALL' && !availableGroups.includes(podiumState.compGroup)) {
+        podiumState.compGroup = 'ALL';
+      }
+      compSelectEl.innerHTML =
+        `<option value="ALL">Todos los torneos</option>` +
+        availableGroups
+          .map((g) => `<option value="${g}" ${podiumState.compGroup === g ? 'selected' : ''}>${escapeHtml(COMP_LABELS[g])}</option>`)
+          .join('');
+
+      if (!compSelectEl._podiumBound) {
+        compSelectEl._podiumBound = true;
+        compSelectEl.addEventListener('change', () => {
+          podiumState.compGroup = compSelectEl.value;
+          renderAll();
+        });
+      }
     }
 
     if (catSelectEl && catSelectEl.options.length <= 1) {
@@ -2230,10 +2260,6 @@ async function loadPodiumsSection() {
       bySeason.get(s).push(e);
     });
 
-    const showApertura = podiumState.compGroup === 'ALL' || podiumState.compGroup === 'APERTURA' || podiumState.compGroup === 'CLASIFICATORIO';
-    const showClausura = podiumState.compGroup === 'ALL' || podiumState.compGroup === 'CLAUSURA';
-    const showLigas = podiumState.compGroup === 'ALL' || podiumState.compGroup === 'LIGAS';
-
     let html = '';
 
     bySeason.forEach((seasonEntries, seasonKey) => {
@@ -2241,22 +2267,73 @@ async function loadPodiumsSection() {
       const sSilver = seasonEntries.filter((e) => e.is_main_podium && e.position === 2).length;
       const sBronze = seasonEntries.filter((e) => e.is_main_podium && e.position === 3).length;
 
+      // Columnas dinámicas según las competencias reales de la temporada (ej. 2021 Transición/Beach, 2019 Anual)
+      const hasGroup = (g) => seasonEntries.some((e) => e.competition_group === g);
+      const cols = [];
+      if (podiumState.compGroup === 'ALL') {
+        if (hasGroup('APERTURA') || hasGroup('CLASIFICATORIO')) {
+          cols.push({ key: 'apertura', label: 'Torneo Apertura', isApertura: true });
+        }
+        if (hasGroup('CLAUSURA')) {
+          cols.push({ key: 'clausura', label: 'Torneo Clausura', isApertura: false });
+        }
+        if (hasGroup('ANUAL')) {
+          cols.push({ key: 'anual', label: 'Torneo Anual', isApertura: false });
+        }
+        if (hasGroup('TRANSICION')) {
+          cols.push({ key: 'transicion', label: 'Torneo Transición', isApertura: false });
+        }
+        if (hasGroup('LIGAS')) {
+          cols.push({ key: 'ligas', label: 'Ligas Nacionales / Federal', isApertura: false });
+        }
+        if (hasGroup('BEACH')) {
+          cols.push({ key: 'beach', label: 'Beach Cesto', isApertura: false });
+        }
+        if (hasGroup('OTROS')) {
+          cols.push({ key: 'otros', label: 'Otras Competencias', isApertura: false });
+        }
+        if (cols.length === 0) {
+          cols.push({ key: 'apertura', label: 'Torneo Apertura', isApertura: true });
+        }
+      } else {
+        const singleMap = {
+          APERTURA: { key: 'apertura', label: 'Torneo Apertura', isApertura: true },
+          CLASIFICATORIO: { key: 'apertura', label: 'Clasificatorio', isApertura: true },
+          CLAUSURA: { key: 'clausura', label: 'Torneo Clausura', isApertura: false },
+          ANUAL: { key: 'anual', label: 'Torneo Anual', isApertura: false },
+          TRANSICION: { key: 'transicion', label: 'Torneo Transición', isApertura: false },
+          LIGAS: { key: 'ligas', label: 'Ligas Nacionales / Federal', isApertura: false },
+          BEACH: { key: 'beach', label: 'Beach Cesto', isApertura: false },
+          OTROS: { key: 'otros', label: 'Otras Competencias', isApertura: false },
+        };
+        cols.push(singleMap[podiumState.compGroup] || { key: 'otros', label: podiumState.compGroup, isApertura: false });
+      }
+
       // Agrupar por categoría normalizada
       const rowsMap = new Map();
       seasonEntries.forEach((e) => {
         const key = normalizeMatrixCategoryKey(e);
         if (!rowsMap.has(key)) {
-          rowsMap.set(key, { key, apertura: [], clausura: [], ligas: [] });
+          rowsMap.set(key, {
+            key,
+            apertura: [],
+            clausura: [],
+            anual: [],
+            transicion: [],
+            ligas: [],
+            beach: [],
+            otros: [],
+          });
         }
         const row = rowsMap.get(key);
-        if (e.competition_group === 'LIGAS') {
-          row.ligas.push(e);
-        } else if (e.competition_group === 'CLAUSURA') {
-          row.clausura.push(e);
-        } else {
-          // Apertura + Clasificatorio
-          row.apertura.push(e);
-        }
+        const cg = e.competition_group;
+        if (cg === 'LIGAS') row.ligas.push(e);
+        else if (cg === 'CLAUSURA') row.clausura.push(e);
+        else if (cg === 'APERTURA' || cg === 'CLASIFICATORIO') row.apertura.push(e);
+        else if (cg === 'ANUAL') row.anual.push(e);
+        else if (cg === 'TRANSICION') row.transicion.push(e);
+        else if (cg === 'BEACH') row.beach.push(e);
+        else row.otros.push(e);
       });
 
       const sortedRows = Array.from(rowsMap.values()).sort((a, b) => {
@@ -2265,8 +2342,6 @@ async function loadPodiumsSection() {
         if (ia !== ib) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
         return a.key.localeCompare(b.key);
       });
-
-      const aperturaHeader = podiumState.compGroup === 'CLASIFICATORIO' ? 'Clasificatorio' : 'Torneo Apertura';
 
       html += `
         <div class="podiums-season-block">
@@ -2290,9 +2365,7 @@ async function loadPodiumsSection() {
                 <thead>
                   <tr>
                     <th class="col-cat">Categoría</th>
-                    ${showApertura ? `<th>${aperturaHeader}</th>` : ''}
-                    ${showClausura ? `<th>Torneo Clausura</th>` : ''}
-                    ${showLigas ? `<th>Ligas Nacionales / Federal</th>` : ''}
+                    ${cols.map((c) => `<th>${escapeHtml(c.label)}</th>`).join('')}
                   </tr>
                 </thead>
                 <tbody>
@@ -2304,7 +2377,7 @@ async function loadPodiumsSection() {
           r.key === 'PRIMERA A' && r.ligas.length > 0
             ? 'Liga Nacional Mayores'
             : r.key === 'PRIMERA B' && r.ligas.length > 0
-              ? 'Liga Federal Mayores'
+              ? (r.ligas.some((l) => String(l.competition || '').toUpperCase().includes('FEDERAL')) ? 'Liga Federal Mayores' : 'Liga Nacional B')
               : '';
 
         html += `
@@ -2313,9 +2386,7 @@ async function loadPodiumsSection() {
               ${escapeHtml(formatCategoryTitle(r.key))}
               ${subLabel ? `<span class="matrix-cat-sub">${escapeHtml(subLabel)}</span>` : ''}
             </td>
-            ${showApertura ? `<td class="col-comp">${renderMatrixCellItems(r.apertura, true)}</td>` : ''}
-            ${showClausura ? `<td class="col-comp">${renderMatrixCellItems(r.clausura, false)}</td>` : ''}
-            ${showLigas ? `<td class="col-comp">${renderMatrixCellItems(r.ligas, false)}</td>` : ''}
+            ${cols.map((c) => `<td class="col-comp">${renderMatrixCellItems(r[c.key], c.isApertura)}</td>`).join('')}
           </tr>
         `;
       });
