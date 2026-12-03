@@ -4738,7 +4738,7 @@
               "played": true
             }
           ],
-          "updated": true
+          "updated": false
         },
         {
           "phase": {
@@ -5358,7 +5358,7 @@
             "tournament_id": 1339117,
             "phase_id": 3701721,
             "phase_name": "COPA DE ORO",
-            "position": 6,
+            "position": 5,
             "club": {
               "clupik_id": 15878711,
               "name": "SITAS"
@@ -6242,7 +6242,7 @@
             "tournament_id": 1339117,
             "phase_id": 3701722,
             "phase_name": "COPA DE PLATA",
-            "position": 1,
+            "position": 2,
             "club": {
               "clupik_id": 15878711,
               "name": "SITAS"
@@ -9554,7 +9554,7 @@
             "tournament_id": 1339244,
             "phase_id": 3702296,
             "phase_name": "COPA DE ORO",
-            "position": 3,
+            "position": 2,
             "club": {
               "clupik_id": 15880509,
               "name": "SITAS"
@@ -10617,7 +10617,7 @@
             }
           ],
           "club_matches": [],
-          "updated": true
+          "updated": false
         }
       ],
       "updated": true
@@ -12421,7 +12421,7 @@
               "played": true
             }
           ],
-          "updated": true
+          "updated": false
         },
         {
           "phase": {
@@ -13041,7 +13041,7 @@
             "tournament_id": 1339243,
             "phase_id": 3702290,
             "phase_name": "COPA DE ORO",
-            "position": 3,
+            "position": 2,
             "club": {
               "clupik_id": 15880493,
               "name": "SITAS"
@@ -15807,7 +15807,7 @@
               "played": true
             }
           ],
-          "updated": true
+          "updated": false
         },
         {
           "phase": {
@@ -23355,7 +23355,7 @@
             "tournament_id": 1341496,
             "phase_id": 3710490,
             "phase_name": "COPA DE ORO",
-            "position": 2,
+            "position": 3,
             "club": {
               "clupik_id": 15912241,
               "name": "SITAS"
@@ -25468,7 +25468,7 @@
               "played": true
             }
           ],
-          "updated": true
+          "updated": false
         },
         {
           "phase": {
@@ -26777,7 +26777,7 @@
               "played": true
             }
           ],
-          "updated": true
+          "updated": false
         }
       ],
       "updated": true
@@ -28323,10 +28323,10 @@
                       "name": "VELEZ",
                       "clupik_id": 15912274,
                       "logo_url": "https://cdn.leverade.com/thumbnails/AaNNIQmRkTOs.30x30.jpg",
-                      "is_winner": false
+                      "is_winner": true
                     },
                     "is_series": true,
-                    "series_winner": null,
+                    "series_winner": "away",
                     "games": [
                       {
                         "match_id": 145781396,
@@ -28340,11 +28340,11 @@
                       {
                         "match_id": 145863452,
                         "game_number": 2,
-                        "home_score": null,
-                        "away_score": null,
+                        "home_score": 92,
+                        "away_score": 105,
                         "home_winner": false,
-                        "away_winner": false,
-                        "played": false
+                        "away_winner": true,
+                        "played": true
                       },
                       {
                         "match_id": 145863453,
@@ -28357,9 +28357,9 @@
                       }
                     ],
                     "home_score": 0,
-                    "away_score": 1,
+                    "away_score": 2,
                     "played": true,
-                    "is_finished": false,
+                    "is_finished": true,
                     "scheduled_at": "2026-11-14 13:00:00",
                     "venue": null
                   }
@@ -28473,14 +28473,14 @@
                 "clupik_id": 15912274,
                 "name": "VELEZ"
               },
-              "played": 4,
-              "won": 2,
+              "played": 5,
+              "won": 3,
               "drawn": 0,
               "lost": 2,
-              "points": 6,
-              "goals_for": 354,
-              "goals_against": 368,
-              "goal_diff": -14
+              "points": 8,
+              "goals_for": 459,
+              "goals_against": 460,
+              "goal_diff": -1
             },
             {
               "tournament_id": 1341498,
@@ -28491,14 +28491,14 @@
                 "clupik_id": 15912272,
                 "name": "BALLESTER"
               },
-              "played": 4,
+              "played": 5,
               "won": 1,
               "drawn": 0,
-              "lost": 3,
-              "points": 5,
-              "goals_for": 335,
-              "goals_against": 384,
-              "goal_diff": -49
+              "lost": 4,
+              "points": 6,
+              "goals_for": 427,
+              "goals_against": 489,
+              "goal_diff": -62
             },
             {
               "tournament_id": 1341498,
@@ -28577,7 +28577,7 @@
             "tournament_id": 1341498,
             "phase_id": 3710500,
             "phase_name": "COPA DE ORO",
-            "position": 2,
+            "position": 1,
             "club": {
               "clupik_id": 15912273,
               "name": "SITAS"
@@ -28887,10 +28887,10 @@
                 "clupik_id": 15912274,
                 "name": "VELEZ"
               },
-              "home_score": null,
-              "away_score": null,
+              "home_score": 92,
+              "away_score": 105,
               "venue": null,
-              "played": false
+              "played": true
             },
             {
               "clupik_id": 145863453,
@@ -33066,11 +33066,11 @@
                       {
                         "match_id": 145693530,
                         "game_number": 2,
-                        "home_score": null,
-                        "away_score": null,
+                        "home_score": 83,
+                        "away_score": 104,
                         "home_winner": false,
-                        "away_winner": false,
-                        "played": false
+                        "away_winner": true,
+                        "played": true
                       },
                       {
                         "match_id": 145693531,
@@ -33083,7 +33083,7 @@
                       }
                     ],
                     "home_score": 1,
-                    "away_score": 0,
+                    "away_score": 1,
                     "played": true,
                     "is_finished": false,
                     "scheduled_at": "2026-11-15 23:00:00",
@@ -33160,17 +33160,17 @@
               "phase_name": "COPA DE PLATA",
               "position": 1,
               "club": {
-                "clupik_id": 15880469,
-                "name": "GEVP"
+                "clupik_id": 15880473,
+                "name": "AVELLANEDA"
               },
-              "played": 3,
+              "played": 4,
               "won": 3,
               "drawn": 0,
-              "lost": 0,
-              "points": 6,
-              "goals_for": 326,
-              "goals_against": 301,
-              "goal_diff": 25
+              "lost": 1,
+              "points": 7,
+              "goals_for": 381,
+              "goals_against": 345,
+              "goal_diff": 36
             },
             {
               "tournament_id": 1339242,
@@ -33178,17 +33178,17 @@
               "phase_name": "COPA DE PLATA",
               "position": 2,
               "club": {
-                "clupik_id": 15880473,
-                "name": "AVELLANEDA"
+                "clupik_id": 15880469,
+                "name": "GEVP"
               },
-              "played": 3,
-              "won": 2,
+              "played": 4,
+              "won": 3,
               "drawn": 0,
               "lost": 1,
-              "points": 5,
-              "goals_for": 277,
-              "goals_against": 262,
-              "goal_diff": 15
+              "points": 7,
+              "goals_for": 409,
+              "goals_against": 405,
+              "goal_diff": 4
             },
             {
               "tournament_id": 1339242,
@@ -33384,10 +33384,10 @@
                 "clupik_id": 15880473,
                 "name": "AVELLANEDA"
               },
-              "home_score": null,
-              "away_score": null,
+              "home_score": 83,
+              "away_score": 104,
               "venue": null,
-              "played": false
+              "played": true
             },
             {
               "clupik_id": 145693531,
