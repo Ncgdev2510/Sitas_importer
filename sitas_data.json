@@ -4738,7 +4738,7 @@
               "played": true
             }
           ],
-          "updated": false
+          "updated": true
         },
         {
           "phase": {
@@ -6137,11 +6137,11 @@
                       {
                         "match_id": 145857008,
                         "game_number": 2,
-                        "home_score": null,
-                        "away_score": null,
+                        "home_score": 80,
+                        "away_score": 92,
                         "home_winner": false,
-                        "away_winner": false,
-                        "played": false
+                        "away_winner": true,
+                        "played": true
                       },
                       {
                         "match_id": 145857009,
@@ -6154,7 +6154,7 @@
                       }
                     ],
                     "home_score": 1,
-                    "away_score": 0,
+                    "away_score": 1,
                     "played": true,
                     "is_finished": false,
                     "scheduled_at": null,
@@ -6171,17 +6171,17 @@
               "phase_name": "COPA DE PLATA",
               "position": 1,
               "club": {
-                "clupik_id": 15878709,
-                "name": "GEVP"
+                "clupik_id": 15878711,
+                "name": "SITAS"
               },
-              "played": 3,
+              "played": 5,
               "won": 3,
               "drawn": 0,
-              "lost": 0,
-              "points": 6,
-              "goals_for": 302,
-              "goals_against": 278,
-              "goal_diff": 24
+              "lost": 2,
+              "points": 8,
+              "goals_for": 442,
+              "goals_against": 378,
+              "goal_diff": 64
             },
             {
               "tournament_id": 1339117,
@@ -6189,17 +6189,17 @@
               "phase_name": "COPA DE PLATA",
               "position": 2,
               "club": {
-                "clupik_id": 15878711,
-                "name": "SITAS"
+                "clupik_id": 15878709,
+                "name": "GEVP"
               },
               "played": 4,
-              "won": 2,
+              "won": 3,
               "drawn": 0,
-              "lost": 2,
-              "points": 6,
-              "goals_for": 350,
-              "goals_against": 298,
-              "goal_diff": 52
+              "lost": 1,
+              "points": 7,
+              "goals_for": 382,
+              "goals_against": 370,
+              "goal_diff": 12
             },
             {
               "tournament_id": 1339117,
@@ -6242,19 +6242,19 @@
             "tournament_id": 1339117,
             "phase_id": 3701722,
             "phase_name": "COPA DE PLATA",
-            "position": 2,
+            "position": 1,
             "club": {
               "clupik_id": 15878711,
               "name": "SITAS"
             },
-            "played": 4,
-            "won": 2,
+            "played": 5,
+            "won": 3,
             "drawn": 0,
             "lost": 2,
-            "points": 6,
-            "goals_for": 350,
-            "goals_against": 298,
-            "goal_diff": 52
+            "points": 8,
+            "goals_for": 442,
+            "goals_against": 378,
+            "goal_diff": 64
           },
           "matches": [
             {
@@ -6412,10 +6412,10 @@
                 "clupik_id": 15878711,
                 "name": "SITAS"
               },
-              "home_score": null,
-              "away_score": null,
+              "home_score": 80,
+              "away_score": 92,
               "venue": null,
-              "played": false
+              "played": true
             },
             {
               "clupik_id": 145857009,
@@ -6594,10 +6594,10 @@
                 "clupik_id": 15878711,
                 "name": "SITAS"
               },
-              "home_score": null,
-              "away_score": null,
+              "home_score": 80,
+              "away_score": 92,
               "venue": null,
-              "played": false
+              "played": true
             },
             {
               "clupik_id": 145857009,
@@ -10286,23 +10286,41 @@
               "phase_name": "COPA DE PLATA",
               "position": 3,
               "club": {
-                "clupik_id": 15880510,
-                "name": "VELEZ"
+                "clupik_id": 15880515,
+                "name": "APV"
               },
               "played": 4,
-              "won": 2,
+              "won": 3,
               "drawn": 0,
-              "lost": 2,
-              "points": 6,
-              "goals_for": 345,
-              "goals_against": 316,
-              "goal_diff": 29
+              "lost": 1,
+              "points": 7,
+              "goals_for": 444,
+              "goals_against": 349,
+              "goal_diff": 95
             },
             {
               "tournament_id": 1339244,
               "phase_id": 3702297,
               "phase_name": "COPA DE PLATA",
               "position": 4,
+              "club": {
+                "clupik_id": 15880510,
+                "name": "VELEZ"
+              },
+              "played": 5,
+              "won": 2,
+              "drawn": 0,
+              "lost": 3,
+              "points": 7,
+              "goals_for": 438,
+              "goals_against": 431,
+              "goal_diff": 7
+            },
+            {
+              "tournament_id": 1339244,
+              "phase_id": 3702297,
+              "phase_name": "COPA DE PLATA",
+              "position": 5,
               "club": {
                 "clupik_id": 15880514,
                 "name": "SOCIAL PARQUE"
@@ -10315,24 +10333,6 @@
               "goals_for": 372,
               "goals_against": 444,
               "goal_diff": -72
-            },
-            {
-              "tournament_id": 1339244,
-              "phase_id": 3702297,
-              "phase_name": "COPA DE PLATA",
-              "position": 5,
-              "club": {
-                "clupik_id": 15880515,
-                "name": "APV"
-              },
-              "played": 3,
-              "won": 2,
-              "drawn": 0,
-              "lost": 1,
-              "points": 5,
-              "goals_for": 329,
-              "goals_against": 256,
-              "goal_diff": 73
             },
             {
               "tournament_id": 1339244,
@@ -10596,6 +10596,26 @@
               "played": true
             },
             {
+              "clupik_id": 145693636,
+              "tournament_id": 1339244,
+              "phase_id": 3702297,
+              "phase_name": "COPA DE PLATA",
+              "round_name": "Jornada 5",
+              "scheduled_at": "2026-12-01 03:00:00",
+              "home_club": {
+                "clupik_id": null,
+                "name": "APV"
+              },
+              "away_club": {
+                "clupik_id": null,
+                "name": "VELEZ"
+              },
+              "home_score": 115,
+              "away_score": 93,
+              "venue": null,
+              "played": true
+            },
+            {
               "clupik_id": 145693634,
               "tournament_id": 1339244,
               "phase_id": 3702297,
@@ -10617,7 +10637,7 @@
             }
           ],
           "club_matches": [],
-          "updated": false
+          "updated": true
         }
       ],
       "updated": true
@@ -12421,7 +12441,7 @@
               "played": true
             }
           ],
-          "updated": false
+          "updated": true
         },
         {
           "phase": {
@@ -13857,7 +13877,7 @@
                       "name": "CIUDAD",
                       "clupik_id": 15880492,
                       "logo_url": "https://cdn.leverade.com/thumbnails/AazWhczjcoys.30x30.jpg",
-                      "is_winner": false
+                      "is_winner": true
                     },
                     "away_club": {
                       "name": "BALLESTER",
@@ -13866,7 +13886,7 @@
                       "is_winner": false
                     },
                     "is_series": true,
-                    "series_winner": null,
+                    "series_winner": "home",
                     "games": [
                       {
                         "match_id": 145693564,
@@ -13889,17 +13909,17 @@
                       {
                         "match_id": 145693571,
                         "game_number": 3,
-                        "home_score": null,
-                        "away_score": null,
-                        "home_winner": false,
+                        "home_score": 87,
+                        "away_score": 73,
+                        "home_winner": true,
                         "away_winner": false,
-                        "played": false
+                        "played": true
                       }
                     ],
-                    "home_score": 1,
+                    "home_score": 2,
                     "away_score": 1,
                     "played": true,
-                    "is_finished": false,
+                    "is_finished": true,
                     "scheduled_at": "2026-11-15 23:00:00",
                     "venue": null
                   }
@@ -13917,7 +13937,7 @@
                       "name": "HACOAJ",
                       "clupik_id": 15880497,
                       "logo_url": "https://cdn.leverade.com/thumbnails/Aasy54zg7iRM.30x30.jpg",
-                      "is_winner": false
+                      "is_winner": true
                     },
                     "away_club": {
                       "name": "AVELLANEDA",
@@ -13926,7 +13946,7 @@
                       "is_winner": false
                     },
                     "is_series": true,
-                    "series_winner": null,
+                    "series_winner": "home",
                     "games": [
                       {
                         "match_id": 145693565,
@@ -13959,7 +13979,7 @@
                     "home_score": 1,
                     "away_score": 1,
                     "played": true,
-                    "is_finished": false,
+                    "is_finished": true,
                     "scheduled_at": null,
                     "venue": null
                   }
@@ -13977,14 +13997,14 @@
                 "clupik_id": 15880492,
                 "name": "CIUDAD"
               },
-              "played": 5,
-              "won": 3,
+              "played": 6,
+              "won": 4,
               "drawn": 0,
               "lost": 2,
-              "points": 8,
-              "goals_for": 433,
-              "goals_against": 410,
-              "goal_diff": 23
+              "points": 10,
+              "goals_for": 520,
+              "goals_against": 483,
+              "goal_diff": 37
             },
             {
               "tournament_id": 1339243,
@@ -13995,38 +14015,20 @@
                 "clupik_id": 15880496,
                 "name": "BALLESTER"
               },
-              "played": 3,
+              "played": 4,
               "won": 2,
               "drawn": 0,
-              "lost": 1,
-              "points": 5,
-              "goals_for": 237,
-              "goals_against": 228,
-              "goal_diff": 9
+              "lost": 2,
+              "points": 6,
+              "goals_for": 310,
+              "goals_against": 315,
+              "goal_diff": -5
             },
             {
               "tournament_id": 1339243,
               "phase_id": 3702291,
               "phase_name": "COPA DE PLATA",
               "position": 3,
-              "club": {
-                "clupik_id": 15880495,
-                "name": "AVELLANEDA"
-              },
-              "played": 5,
-              "won": 2,
-              "drawn": 0,
-              "lost": 3,
-              "points": 7,
-              "goals_for": 469,
-              "goals_against": 438,
-              "goal_diff": 31
-            },
-            {
-              "tournament_id": 1339243,
-              "phase_id": 3702291,
-              "phase_name": "COPA DE PLATA",
-              "position": 4,
               "club": {
                 "clupik_id": 15880497,
                 "name": "HACOAJ"
@@ -14039,6 +14041,24 @@
               "goals_for": 233,
               "goals_against": 296,
               "goal_diff": -63
+            },
+            {
+              "tournament_id": 1339243,
+              "phase_id": 3702291,
+              "phase_name": "COPA DE PLATA",
+              "position": 4,
+              "club": {
+                "clupik_id": 15880495,
+                "name": "AVELLANEDA"
+              },
+              "played": 5,
+              "won": 2,
+              "drawn": 0,
+              "lost": 3,
+              "points": 7,
+              "goals_for": 469,
+              "goals_against": 438,
+              "goal_diff": 31
             }
           ],
           "club_standing": null,
@@ -14209,7 +14229,7 @@
               "phase_id": 3702291,
               "phase_name": "COPA DE PLATA",
               "round_name": "5° PUESTO",
-              "scheduled_at": null,
+              "scheduled_at": "2026-12-05 22:00:00",
               "home_club": {
                 "clupik_id": 15880492,
                 "name": "CIUDAD"
@@ -14218,10 +14238,10 @@
                 "clupik_id": 15880496,
                 "name": "BALLESTER"
               },
-              "home_score": null,
-              "away_score": null,
+              "home_score": 87,
+              "away_score": 73,
               "venue": null,
-              "played": false
+              "played": true
             },
             {
               "clupik_id": 145693565,
@@ -14278,10 +14298,10 @@
                 "clupik_id": 15880495,
                 "name": "AVELLANEDA"
               },
-              "home_score": null,
-              "away_score": null,
+              "home_score": 0,
+              "away_score": 1,
               "venue": null,
-              "played": false
+              "played": true
             }
           ],
           "club_matches": [],
@@ -15807,7 +15827,7 @@
               "played": true
             }
           ],
-          "updated": false
+          "updated": true
         },
         {
           "phase": {
@@ -16011,10 +16031,10 @@
                       "name": "VELEZ",
                       "clupik_id": 15880523,
                       "logo_url": "https://cdn.leverade.com/thumbnails/AaNNIQmRkTOs.30x30.jpg",
-                      "is_winner": false
+                      "is_winner": true
                     },
                     "is_series": true,
-                    "series_winner": null,
+                    "series_winner": "away",
                     "games": [
                       {
                         "match_id": 145693655,
@@ -16037,17 +16057,17 @@
                       {
                         "match_id": 145693700,
                         "game_number": 3,
-                        "home_score": null,
-                        "away_score": null,
+                        "home_score": 87,
+                        "away_score": 88,
                         "home_winner": false,
-                        "away_winner": false,
-                        "played": false
+                        "away_winner": true,
+                        "played": true
                       }
                     ],
                     "home_score": 1,
-                    "away_score": 1,
+                    "away_score": 2,
                     "played": true,
-                    "is_finished": false,
+                    "is_finished": true,
                     "scheduled_at": "2026-11-15 18:15:00",
                     "venue": null
                   }
@@ -16065,14 +16085,14 @@
                 "clupik_id": 15880523,
                 "name": "VELEZ"
               },
-              "played": 4,
-              "won": 3,
+              "played": 5,
+              "won": 4,
               "drawn": 0,
               "lost": 1,
-              "points": 7,
-              "goals_for": 378,
-              "goals_against": 356,
-              "goal_diff": 22
+              "points": 9,
+              "goals_for": 466,
+              "goals_against": 443,
+              "goal_diff": 23
             },
             {
               "tournament_id": 1339245,
@@ -16083,14 +16103,14 @@
                 "clupik_id": 15880524,
                 "name": "SITAS"
               },
-              "played": 4,
+              "played": 5,
               "won": 3,
               "drawn": 0,
-              "lost": 1,
-              "points": 7,
-              "goals_for": 391,
-              "goals_against": 381,
-              "goal_diff": 10
+              "lost": 2,
+              "points": 8,
+              "goals_for": 478,
+              "goals_against": 469,
+              "goal_diff": 9
             },
             {
               "tournament_id": 1339245,
@@ -16138,14 +16158,14 @@
               "clupik_id": 15880524,
               "name": "SITAS"
             },
-            "played": 4,
+            "played": 5,
             "won": 3,
             "drawn": 0,
-            "lost": 1,
-            "points": 7,
-            "goals_for": 391,
-            "goals_against": 381,
-            "goal_diff": 10
+            "lost": 2,
+            "points": 8,
+            "goals_for": 478,
+            "goals_against": 469,
+            "goal_diff": 9
           },
           "matches": [
             {
@@ -16314,7 +16334,7 @@
               "phase_id": 3702300,
               "phase_name": "COPA DE ORO",
               "round_name": "Final",
-              "scheduled_at": null,
+              "scheduled_at": "2026-12-06 16:00:00",
               "home_club": {
                 "clupik_id": 15880524,
                 "name": "SITAS"
@@ -16323,10 +16343,10 @@
                 "clupik_id": 15880523,
                 "name": "VELEZ"
               },
-              "home_score": null,
-              "away_score": null,
+              "home_score": 87,
+              "away_score": 88,
               "venue": null,
-              "played": false
+              "played": true
             },
             {
               "clupik_id": 145693656,
@@ -16496,7 +16516,7 @@
               "phase_id": 3702300,
               "phase_name": "COPA DE ORO",
               "round_name": "Final",
-              "scheduled_at": null,
+              "scheduled_at": "2026-12-06 16:00:00",
               "home_club": {
                 "clupik_id": 15880524,
                 "name": "SITAS"
@@ -16505,10 +16525,10 @@
                 "clupik_id": 15880523,
                 "name": "VELEZ"
               },
-              "home_score": null,
-              "away_score": null,
+              "home_score": 87,
+              "away_score": 88,
               "venue": null,
-              "played": false
+              "played": true
             }
           ],
           "updated": true
@@ -20818,8 +20838,8 @@
                     "away_score": 1,
                     "played": true,
                     "is_finished": false,
-                    "scheduled_at": null,
-                    "venue": null
+                    "scheduled_at": "2026-12-06 10:30:00",
+                    "venue": "HACOAJ TIGRE"
                   }
                 ]
               },
@@ -20841,10 +20861,10 @@
                       "name": "CIUDAD FLEX",
                       "clupik_id": 15912259,
                       "logo_url": "https://cdn.leverade.com/thumbnails/AazWhczjcoys.30x30.jpg",
-                      "is_winner": false
+                      "is_winner": true
                     },
                     "is_series": true,
-                    "series_winner": null,
+                    "series_winner": "away",
                     "games": [
                       {
                         "match_id": 145781221,
@@ -20867,17 +20887,17 @@
                       {
                         "match_id": 145863449,
                         "game_number": 3,
-                        "home_score": null,
-                        "away_score": null,
+                        "home_score": 42,
+                        "away_score": 68,
                         "home_winner": false,
-                        "away_winner": false,
-                        "played": false
+                        "away_winner": true,
+                        "played": true
                       }
                     ],
                     "home_score": 1,
-                    "away_score": 1,
+                    "away_score": 2,
                     "played": true,
-                    "is_finished": false,
+                    "is_finished": true,
                     "scheduled_at": "2026-11-14 14:30:00",
                     "venue": null
                   }
@@ -20895,14 +20915,14 @@
                 "clupik_id": 15912259,
                 "name": "CIUDAD FLEX"
               },
-              "played": 4,
-              "won": 3,
+              "played": 5,
+              "won": 4,
               "drawn": 0,
               "lost": 1,
-              "points": 7,
-              "goals_for": 182,
-              "goals_against": 130,
-              "goal_diff": 52
+              "points": 9,
+              "goals_for": 250,
+              "goals_against": 172,
+              "goal_diff": 78
             },
             {
               "tournament_id": 1341497,
@@ -20913,14 +20933,14 @@
                 "clupik_id": 15912256,
                 "name": "SITAS FLEX"
               },
-              "played": 4,
+              "played": 5,
               "won": 3,
               "drawn": 0,
-              "lost": 1,
-              "points": 7,
-              "goals_for": 244,
-              "goals_against": 240,
-              "goal_diff": 4
+              "lost": 2,
+              "points": 8,
+              "goals_for": 286,
+              "goals_against": 308,
+              "goal_diff": -22
             },
             {
               "tournament_id": 1341497,
@@ -20968,14 +20988,14 @@
               "clupik_id": 15912256,
               "name": "SITAS FLEX"
             },
-            "played": 4,
+            "played": 5,
             "won": 3,
             "drawn": 0,
-            "lost": 1,
-            "points": 7,
-            "goals_for": 244,
-            "goals_against": 240,
-            "goal_diff": 4
+            "lost": 2,
+            "points": 8,
+            "goals_for": 286,
+            "goals_against": 308,
+            "goal_diff": -22
           },
           "matches": [
             {
@@ -21144,7 +21164,7 @@
               "phase_id": 3710493,
               "phase_name": "COPA DE ORO",
               "round_name": "Final",
-              "scheduled_at": null,
+              "scheduled_at": "2026-12-05 14:30:00",
               "home_club": {
                 "clupik_id": 15912256,
                 "name": "SITAS FLEX"
@@ -21153,10 +21173,10 @@
                 "clupik_id": 15912259,
                 "name": "CIUDAD FLEX"
               },
-              "home_score": null,
-              "away_score": null,
+              "home_score": 42,
+              "away_score": 68,
               "venue": null,
-              "played": false
+              "played": true
             },
             {
               "clupik_id": 145781222,
@@ -21164,7 +21184,7 @@
               "phase_id": 3710493,
               "phase_name": "COPA DE ORO",
               "round_name": "Tercer y cuarto puesto",
-              "scheduled_at": null,
+              "scheduled_at": "2026-12-06 10:30:00",
               "home_club": {
                 "clupik_id": 15912254,
                 "name": "GEVP FLEX"
@@ -21175,7 +21195,7 @@
               },
               "home_score": 2,
               "away_score": 0,
-              "venue": null,
+              "venue": "HACOAJ TIGRE",
               "played": true
             },
             {
@@ -21204,7 +21224,7 @@
               "phase_id": 3710493,
               "phase_name": "COPA DE ORO",
               "round_name": "Tercer y cuarto puesto",
-              "scheduled_at": null,
+              "scheduled_at": "2026-12-06 10:30:00",
               "home_club": {
                 "clupik_id": 15912254,
                 "name": "GEVP FLEX"
@@ -21215,7 +21235,7 @@
               },
               "home_score": null,
               "away_score": null,
-              "venue": null,
+              "venue": "HACOAJ TIGRE",
               "played": false
             }
           ],
@@ -21326,7 +21346,7 @@
               "phase_id": 3710493,
               "phase_name": "COPA DE ORO",
               "round_name": "Final",
-              "scheduled_at": null,
+              "scheduled_at": "2026-12-05 14:30:00",
               "home_club": {
                 "clupik_id": 15912256,
                 "name": "SITAS FLEX"
@@ -21335,10 +21355,10 @@
                 "clupik_id": 15912259,
                 "name": "CIUDAD FLEX"
               },
-              "home_score": null,
-              "away_score": null,
+              "home_score": 42,
+              "away_score": 68,
               "venue": null,
-              "played": false
+              "played": true
             }
           ],
           "updated": true
@@ -23851,6 +23871,24 @@
               "phase_name": "COPA DE PLATA",
               "position": 1,
               "club": {
+                "clupik_id": 15912237,
+                "name": "APV"
+              },
+              "played": 4,
+              "won": 4,
+              "drawn": 0,
+              "lost": 0,
+              "points": 8,
+              "goals_for": 370,
+              "goals_against": 318,
+              "goal_diff": 52
+            },
+            {
+              "tournament_id": 1341496,
+              "phase_id": 3710491,
+              "phase_name": "COPA DE PLATA",
+              "position": 2,
+              "club": {
                 "clupik_id": 15912243,
                 "name": "SOCIAL PARQUE"
               },
@@ -23867,25 +23905,25 @@
               "tournament_id": 1341496,
               "phase_id": 3710491,
               "phase_name": "COPA DE PLATA",
-              "position": 2,
+              "position": 3,
               "club": {
-                "clupik_id": 15912237,
-                "name": "APV"
+                "clupik_id": 15912242,
+                "name": "VELEZ"
               },
-              "played": 3,
-              "won": 3,
+              "played": 4,
+              "won": 1,
               "drawn": 0,
-              "lost": 0,
-              "points": 6,
-              "goals_for": 290,
-              "goals_against": 252,
-              "goal_diff": 38
+              "lost": 3,
+              "points": 5,
+              "goals_for": 301,
+              "goals_against": 306,
+              "goal_diff": -5
             },
             {
               "tournament_id": 1341496,
               "phase_id": 3710491,
               "phase_name": "COPA DE PLATA",
-              "position": 3,
+              "position": 4,
               "club": {
                 "clupik_id": 15912239,
                 "name": "GEVP"
@@ -23898,24 +23936,6 @@
               "goals_for": 232,
               "goals_against": 256,
               "goal_diff": -24
-            },
-            {
-              "tournament_id": 1341496,
-              "phase_id": 3710491,
-              "phase_name": "COPA DE PLATA",
-              "position": 4,
-              "club": {
-                "clupik_id": 15912242,
-                "name": "VELEZ"
-              },
-              "played": 3,
-              "won": 1,
-              "drawn": 0,
-              "lost": 2,
-              "points": 4,
-              "goals_for": 235,
-              "goals_against": 226,
-              "goal_diff": 9
             },
             {
               "tournament_id": 1341496,
@@ -24099,6 +24119,26 @@
               "played": true
             },
             {
+              "clupik_id": 145781209,
+              "tournament_id": 1341496,
+              "phase_id": 3710491,
+              "phase_name": "COPA DE PLATA",
+              "round_name": "Jornada 3",
+              "scheduled_at": null,
+              "home_club": {
+                "clupik_id": null,
+                "name": "HACOAJ"
+              },
+              "away_club": {
+                "clupik_id": null,
+                "name": "descansa"
+              },
+              "home_score": null,
+              "away_score": null,
+              "venue": null,
+              "played": false
+            },
+            {
               "clupik_id": 145781211,
               "tournament_id": 1341496,
               "phase_id": 3710491,
@@ -24148,6 +24188,66 @@
               "home_club": {
                 "clupik_id": null,
                 "name": "GEVP"
+              },
+              "away_club": {
+                "clupik_id": null,
+                "name": "descansa"
+              },
+              "home_score": null,
+              "away_score": null,
+              "venue": null,
+              "played": false
+            },
+            {
+              "clupik_id": 145954281,
+              "tournament_id": 1341496,
+              "phase_id": 3710491,
+              "phase_name": "COPA DE PLATA",
+              "round_name": "Jornada 5",
+              "scheduled_at": "2026-12-05 14:00:00",
+              "home_club": {
+                "clupik_id": null,
+                "name": "APV"
+              },
+              "away_club": {
+                "clupik_id": null,
+                "name": "VELEZ"
+              },
+              "home_score": 80,
+              "away_score": 66,
+              "venue": null,
+              "played": true
+            },
+            {
+              "clupik_id": 145954282,
+              "tournament_id": 1341496,
+              "phase_id": 3710491,
+              "phase_name": "COPA DE PLATA",
+              "round_name": "Jornada 5",
+              "scheduled_at": null,
+              "home_club": {
+                "clupik_id": null,
+                "name": "GEVP"
+              },
+              "away_club": {
+                "clupik_id": null,
+                "name": "HACOAJ"
+              },
+              "home_score": null,
+              "away_score": null,
+              "venue": "GEVP",
+              "played": false
+            },
+            {
+              "clupik_id": 145954283,
+              "tournament_id": 1341496,
+              "phase_id": 3710491,
+              "phase_name": "COPA DE PLATA",
+              "round_name": "Jornada 5",
+              "scheduled_at": null,
+              "home_club": {
+                "clupik_id": null,
+                "name": "SOCIAL PARQUE"
               },
               "away_club": {
                 "clupik_id": null,
@@ -25468,7 +25568,7 @@
               "played": true
             }
           ],
-          "updated": false
+          "updated": true
         },
         {
           "phase": {
@@ -25822,10 +25922,10 @@
                       "name": "SOCIAL PARQUE FLEX",
                       "clupik_id": 15912290,
                       "logo_url": "https://cdn.leverade.com/thumbnails/Aa6PKWXAoAcX.30x30.jpg",
-                      "is_winner": false
+                      "is_winner": true
                     },
                     "is_series": true,
-                    "series_winner": null,
+                    "series_winner": "away",
                     "games": [
                       {
                         "match_id": 145781440,
@@ -25848,17 +25948,17 @@
                       {
                         "match_id": 145781447,
                         "game_number": 3,
-                        "home_score": null,
-                        "away_score": null,
+                        "home_score": 84,
+                        "away_score": 92,
                         "home_winner": false,
-                        "away_winner": false,
-                        "played": false
+                        "away_winner": true,
+                        "played": true
                       }
                     ],
                     "home_score": 1,
-                    "away_score": 1,
+                    "away_score": 2,
                     "played": true,
-                    "is_finished": false,
+                    "is_finished": true,
                     "scheduled_at": "2026-11-14 18:00:00",
                     "venue": null
                   }
@@ -25876,14 +25976,14 @@
                 "clupik_id": 15912290,
                 "name": "SOCIAL PARQUE FLEX"
               },
-              "played": 5,
-              "won": 4,
+              "played": 6,
+              "won": 5,
               "drawn": 0,
               "lost": 1,
-              "points": 9,
-              "goals_for": 438,
-              "goals_against": 345,
-              "goal_diff": 93
+              "points": 11,
+              "goals_for": 530,
+              "goals_against": 429,
+              "goal_diff": 101
             },
             {
               "tournament_id": 1341499,
@@ -25894,14 +25994,14 @@
                 "clupik_id": 15912285,
                 "name": "BALLESTER FLEX"
               },
-              "played": 5,
+              "played": 6,
               "won": 4,
               "drawn": 0,
-              "lost": 1,
-              "points": 9,
-              "goals_for": 402,
-              "goals_against": 385,
-              "goal_diff": 17
+              "lost": 2,
+              "points": 10,
+              "goals_for": 486,
+              "goals_against": 477,
+              "goal_diff": 9
             },
             {
               "tournament_id": 1341499,
@@ -26277,7 +26377,7 @@
               "phase_id": 3710503,
               "phase_name": "COPA DE ORO",
               "round_name": "Final",
-              "scheduled_at": null,
+              "scheduled_at": "2026-12-05 16:15:00",
               "home_club": {
                 "clupik_id": 15912285,
                 "name": "BALLESTER FLEX"
@@ -26286,10 +26386,10 @@
                 "clupik_id": 15912290,
                 "name": "SOCIAL PARQUE FLEX"
               },
-              "home_score": null,
-              "away_score": null,
+              "home_score": 84,
+              "away_score": 92,
               "venue": null,
-              "played": false
+              "played": true
             },
             {
               "clupik_id": 145781441,
@@ -26392,17 +26492,17 @@
               "phase_name": "COPA DE PLATA",
               "position": 1,
               "club": {
-                "clupik_id": 15912283,
-                "name": "VELEZ FLEX"
+                "clupik_id": 15912284,
+                "name": "CIUDAD FLEX"
               },
-              "played": 4,
-              "won": 3,
+              "played": 5,
+              "won": 5,
               "drawn": 0,
-              "lost": 1,
-              "points": 7,
-              "goals_for": 270,
-              "goals_against": 288,
-              "goal_diff": -18
+              "lost": 0,
+              "points": 10,
+              "goals_for": 432,
+              "goals_against": 194,
+              "goal_diff": 238
             },
             {
               "tournament_id": 1341499,
@@ -26410,17 +26510,17 @@
               "phase_name": "COPA DE PLATA",
               "position": 2,
               "club": {
-                "clupik_id": 15912284,
-                "name": "CIUDAD FLEX"
+                "clupik_id": 15912283,
+                "name": "VELEZ FLEX"
               },
-              "played": 3,
-              "won": 3,
+              "played": 5,
+              "won": 4,
               "drawn": 0,
-              "lost": 0,
-              "points": 6,
-              "goals_for": 300,
-              "goals_against": 126,
-              "goal_diff": 174
+              "lost": 1,
+              "points": 9,
+              "goals_for": 348,
+              "goals_against": 344,
+              "goal_diff": 4
             },
             {
               "tournament_id": 1341499,
@@ -26449,20 +26549,38 @@
                 "clupik_id": 15912292,
                 "name": "VELEZ FLEX B"
               },
-              "played": 3,
+              "played": 4,
               "won": 1,
               "drawn": 0,
-              "lost": 2,
-              "points": 4,
-              "goals_for": 172,
-              "goals_against": 194,
-              "goal_diff": -22
+              "lost": 3,
+              "points": 5,
+              "goals_for": 194,
+              "goals_against": 252,
+              "goal_diff": -58
             },
             {
               "tournament_id": 1341499,
               "phase_id": 3710504,
               "phase_name": "COPA DE PLATA",
               "position": 5,
+              "club": {
+                "clupik_id": 15912286,
+                "name": "CIUDAD FLEX B"
+              },
+              "played": 5,
+              "won": 0,
+              "drawn": 0,
+              "lost": 5,
+              "points": 5,
+              "goals_for": 254,
+              "goals_against": 354,
+              "goal_diff": -100
+            },
+            {
+              "tournament_id": 1341499,
+              "phase_id": 3710504,
+              "phase_name": "COPA DE PLATA",
+              "position": 6,
               "club": {
                 "clupik_id": 15912287,
                 "name": "SITAS FLEX"
@@ -26475,31 +26593,13 @@
               "goals_for": 134,
               "goals_against": 202,
               "goal_diff": -68
-            },
-            {
-              "tournament_id": 1341499,
-              "phase_id": 3710504,
-              "phase_name": "COPA DE PLATA",
-              "position": 6,
-              "club": {
-                "clupik_id": 15912286,
-                "name": "CIUDAD FLEX B"
-              },
-              "played": 3,
-              "won": 0,
-              "drawn": 0,
-              "lost": 3,
-              "points": 3,
-              "goals_for": 152,
-              "goals_against": 202,
-              "goal_diff": -50
             }
           ],
           "club_standing": {
             "tournament_id": 1341499,
             "phase_id": 3710504,
             "phase_name": "COPA DE PLATA",
-            "position": 5,
+            "position": 6,
             "club": {
               "clupik_id": 15912287,
               "name": "SITAS FLEX"
@@ -26695,6 +26795,26 @@
               "played": true
             },
             {
+              "clupik_id": 145781429,
+              "tournament_id": 1341499,
+              "phase_id": 3710504,
+              "phase_name": "COPA DE PLATA",
+              "round_name": "Jornada 4",
+              "scheduled_at": "2026-12-03 03:00:00",
+              "home_club": {
+                "clupik_id": null,
+                "name": "CIUDAD FLEX"
+              },
+              "away_club": {
+                "clupik_id": null,
+                "name": "CIUDAD FLEX B"
+              },
+              "home_score": 74,
+              "away_score": 46,
+              "venue": null,
+              "played": true
+            },
+            {
               "clupik_id": 145781428,
               "tournament_id": 1341499,
               "phase_id": 3710504,
@@ -26713,6 +26833,66 @@
               "away_score": 70,
               "venue": null,
               "played": true
+            },
+            {
+              "clupik_id": 145781431,
+              "tournament_id": 1341499,
+              "phase_id": 3710504,
+              "phase_name": "COPA DE PLATA",
+              "round_name": "Jornada 5",
+              "scheduled_at": "2026-12-05 11:30:00",
+              "home_club": {
+                "clupik_id": null,
+                "name": "CIUDAD FLEX"
+              },
+              "away_club": {
+                "clupik_id": null,
+                "name": "VELEZ FLEX B"
+              },
+              "home_score": 58,
+              "away_score": 22,
+              "venue": null,
+              "played": true
+            },
+            {
+              "clupik_id": 145781433,
+              "tournament_id": 1341499,
+              "phase_id": 3710504,
+              "phase_name": "COPA DE PLATA",
+              "round_name": "Jornada 5",
+              "scheduled_at": "2026-12-05 19:30:00",
+              "home_club": {
+                "clupik_id": null,
+                "name": "VELEZ FLEX"
+              },
+              "away_club": {
+                "clupik_id": null,
+                "name": "CIUDAD FLEX B"
+              },
+              "home_score": 78,
+              "away_score": 56,
+              "venue": null,
+              "played": true
+            },
+            {
+              "clupik_id": 145781432,
+              "tournament_id": 1341499,
+              "phase_id": 3710504,
+              "phase_name": "COPA DE PLATA",
+              "round_name": "Jornada 5",
+              "scheduled_at": "2026-12-05 12:00:00",
+              "home_club": {
+                "clupik_id": null,
+                "name": "SITAS FLEX"
+              },
+              "away_club": {
+                "clupik_id": null,
+                "name": "HACOAJ FLEX"
+              },
+              "home_score": null,
+              "away_score": null,
+              "venue": null,
+              "played": false
             }
           ],
           "club_matches": [
@@ -26775,9 +26955,29 @@
               "away_score": 64,
               "venue": null,
               "played": true
+            },
+            {
+              "clupik_id": 145781432,
+              "tournament_id": 1341499,
+              "phase_id": 3710504,
+              "phase_name": "COPA DE PLATA",
+              "round_name": "Jornada 5",
+              "scheduled_at": "2026-12-05 12:00:00",
+              "home_club": {
+                "clupik_id": null,
+                "name": "SITAS FLEX"
+              },
+              "away_club": {
+                "clupik_id": null,
+                "name": "HACOAJ FLEX"
+              },
+              "home_score": null,
+              "away_score": null,
+              "venue": null,
+              "played": false
             }
           ],
-          "updated": false
+          "updated": true
         }
       ],
       "updated": true
@@ -28383,10 +28583,10 @@
                       "name": "SITAS",
                       "clupik_id": 15912273,
                       "logo_url": "https://cdn.leverade.com/thumbnails/Aa1KFxPwczIq.30x30.jpg",
-                      "is_winner": false
+                      "is_winner": true
                     },
                     "is_series": true,
-                    "series_winner": null,
+                    "series_winner": "away",
                     "games": [
                       {
                         "match_id": 145781395,
@@ -28409,17 +28609,17 @@
                       {
                         "match_id": 145781402,
                         "game_number": 3,
-                        "home_score": null,
-                        "away_score": null,
+                        "home_score": 76,
+                        "away_score": 86,
                         "home_winner": false,
-                        "away_winner": false,
-                        "played": false
+                        "away_winner": true,
+                        "played": true
                       }
                     ],
                     "home_score": 1,
-                    "away_score": 1,
+                    "away_score": 2,
                     "played": true,
-                    "is_finished": false,
+                    "is_finished": true,
                     "scheduled_at": "2026-11-14 19:45:00",
                     "venue": null
                   }
@@ -28437,14 +28637,14 @@
                 "clupik_id": 15912273,
                 "name": "SITAS"
               },
-              "played": 5,
-              "won": 4,
+              "played": 6,
+              "won": 5,
               "drawn": 0,
               "lost": 1,
-              "points": 9,
-              "goals_for": 384,
-              "goals_against": 318,
-              "goal_diff": 66
+              "points": 11,
+              "goals_for": 470,
+              "goals_against": 394,
+              "goal_diff": 76
             },
             {
               "tournament_id": 1341498,
@@ -28455,14 +28655,14 @@
                 "clupik_id": 15912275,
                 "name": "CIUDAD"
               },
-              "played": 5,
+              "played": 6,
               "won": 4,
               "drawn": 0,
-              "lost": 1,
-              "points": 9,
-              "goals_for": 492,
-              "goals_against": 384,
-              "goal_diff": 108
+              "lost": 2,
+              "points": 10,
+              "goals_for": 568,
+              "goals_against": 470,
+              "goal_diff": 98
             },
             {
               "tournament_id": 1341498,
@@ -28582,14 +28782,14 @@
               "clupik_id": 15912273,
               "name": "SITAS"
             },
-            "played": 5,
-            "won": 4,
+            "played": 6,
+            "won": 5,
             "drawn": 0,
             "lost": 1,
-            "points": 9,
-            "goals_for": 384,
-            "goals_against": 318,
-            "goal_diff": 66
+            "points": 11,
+            "goals_for": 470,
+            "goals_against": 394,
+            "goal_diff": 76
           },
           "matches": [
             {
@@ -28838,7 +29038,7 @@
               "phase_id": 3710500,
               "phase_name": "COPA DE ORO",
               "round_name": "Final",
-              "scheduled_at": null,
+              "scheduled_at": "2026-12-05 18:00:00",
               "home_club": {
                 "clupik_id": 15912275,
                 "name": "CIUDAD"
@@ -28847,10 +29047,10 @@
                 "clupik_id": 15912273,
                 "name": "SITAS"
               },
-              "home_score": null,
-              "away_score": null,
+              "home_score": 76,
+              "away_score": 86,
               "venue": null,
-              "played": false
+              "played": true
             },
             {
               "clupik_id": 145781396,
@@ -29040,7 +29240,7 @@
               "phase_id": 3710500,
               "phase_name": "COPA DE ORO",
               "round_name": "Final",
-              "scheduled_at": null,
+              "scheduled_at": "2026-12-05 18:00:00",
               "home_club": {
                 "clupik_id": 15912275,
                 "name": "CIUDAD"
@@ -29049,10 +29249,10 @@
                 "clupik_id": 15912273,
                 "name": "SITAS"
               },
-              "home_score": null,
-              "away_score": null,
+              "home_score": 76,
+              "away_score": 86,
               "venue": null,
-              "played": false
+              "played": true
             }
           ],
           "updated": true
@@ -33049,10 +33249,10 @@
                       "name": "AVELLANEDA",
                       "clupik_id": 15880473,
                       "logo_url": "https://cdn.leverade.com/thumbnails/AaDC1kgA4ueD.30x30.jpg",
-                      "is_winner": false
+                      "is_winner": true
                     },
                     "is_series": true,
-                    "series_winner": null,
+                    "series_winner": "away",
                     "games": [
                       {
                         "match_id": 145693529,
@@ -33075,17 +33275,17 @@
                       {
                         "match_id": 145693531,
                         "game_number": 3,
-                        "home_score": null,
-                        "away_score": null,
+                        "home_score": 0,
+                        "away_score": 2,
                         "home_winner": false,
-                        "away_winner": false,
-                        "played": false
+                        "away_winner": true,
+                        "played": true
                       }
                     ],
                     "home_score": 1,
-                    "away_score": 1,
+                    "away_score": 2,
                     "played": true,
-                    "is_finished": false,
+                    "is_finished": true,
                     "scheduled_at": "2026-11-15 23:00:00",
                     "venue": null
                   }
@@ -33109,10 +33309,10 @@
                       "name": "BALLESTER",
                       "clupik_id": 15880474,
                       "logo_url": "https://cdn.leverade.com/thumbnails/AaIqCgD8ZLA9.30x30.jpg",
-                      "is_winner": false
+                      "is_winner": true
                     },
                     "is_series": true,
-                    "series_winner": null,
+                    "series_winner": "away",
                     "games": [
                       {
                         "match_id": 145693532,
@@ -33135,17 +33335,17 @@
                       {
                         "match_id": 145693534,
                         "game_number": 3,
-                        "home_score": null,
-                        "away_score": null,
+                        "home_score": 78,
+                        "away_score": 82,
                         "home_winner": false,
-                        "away_winner": false,
-                        "played": false
+                        "away_winner": true,
+                        "played": true
                       }
                     ],
                     "home_score": 1,
-                    "away_score": 1,
+                    "away_score": 2,
                     "played": true,
-                    "is_finished": false,
+                    "is_finished": true,
                     "scheduled_at": "2026-11-14 21:30:00",
                     "venue": null
                   }
@@ -33163,14 +33363,14 @@
                 "clupik_id": 15880473,
                 "name": "AVELLANEDA"
               },
-              "played": 4,
-              "won": 3,
+              "played": 5,
+              "won": 4,
               "drawn": 0,
               "lost": 1,
-              "points": 7,
-              "goals_for": 381,
+              "points": 9,
+              "goals_for": 383,
               "goals_against": 345,
-              "goal_diff": 36
+              "goal_diff": 38
             },
             {
               "tournament_id": 1339242,
@@ -33181,14 +33381,14 @@
                 "clupik_id": 15880469,
                 "name": "GEVP"
               },
-              "played": 4,
+              "played": 5,
               "won": 3,
               "drawn": 0,
-              "lost": 1,
-              "points": 7,
+              "lost": 2,
+              "points": 8,
               "goals_for": 409,
-              "goals_against": 405,
-              "goal_diff": 4
+              "goals_against": 407,
+              "goal_diff": 2
             },
             {
               "tournament_id": 1339242,
@@ -33196,17 +33396,17 @@
               "phase_name": "COPA DE PLATA",
               "position": 3,
               "club": {
-                "clupik_id": 15880475,
-                "name": "APV"
+                "clupik_id": 15880474,
+                "name": "BALLESTER"
               },
-              "played": 4,
-              "won": 1,
+              "played": 5,
+              "won": 2,
               "drawn": 0,
               "lost": 3,
-              "points": 5,
-              "goals_for": 305,
-              "goals_against": 318,
-              "goal_diff": -13
+              "points": 7,
+              "goals_for": 424,
+              "goals_against": 447,
+              "goal_diff": -23
             },
             {
               "tournament_id": 1339242,
@@ -33214,17 +33414,17 @@
               "phase_name": "COPA DE PLATA",
               "position": 4,
               "club": {
-                "clupik_id": 15880474,
-                "name": "BALLESTER"
+                "clupik_id": 15880475,
+                "name": "APV"
               },
-              "played": 4,
+              "played": 5,
               "won": 1,
               "drawn": 0,
-              "lost": 3,
-              "points": 5,
-              "goals_for": 342,
-              "goals_against": 369,
-              "goal_diff": -27
+              "lost": 4,
+              "points": 6,
+              "goals_for": 383,
+              "goals_against": 400,
+              "goal_diff": -17
             }
           ],
           "club_standing": null,
@@ -33404,10 +33604,10 @@
                 "clupik_id": 15880473,
                 "name": "AVELLANEDA"
               },
-              "home_score": null,
-              "away_score": null,
+              "home_score": 0,
+              "away_score": 2,
               "venue": null,
-              "played": false
+              "played": true
             },
             {
               "clupik_id": 145693532,
@@ -33455,7 +33655,7 @@
               "phase_id": 3716955,
               "phase_name": "COPA DE PLATA",
               "round_name": "7° PUESTO",
-              "scheduled_at": null,
+              "scheduled_at": "2026-12-05 20:30:00",
               "home_club": {
                 "clupik_id": 15880475,
                 "name": "APV"
@@ -33464,10 +33664,10 @@
                 "clupik_id": 15880474,
                 "name": "BALLESTER"
               },
-              "home_score": null,
-              "away_score": null,
+              "home_score": 78,
+              "away_score": 82,
               "venue": null,
-              "played": false
+              "played": true
             }
           ],
           "club_matches": [],
@@ -33492,14 +33692,14 @@
                 "clupik_id": 15880478,
                 "name": "CIUDAD B"
               },
-              "played": 3,
-              "won": 3,
+              "played": 4,
+              "won": 4,
               "drawn": 0,
               "lost": 0,
-              "points": 6,
-              "goals_for": 132,
+              "points": 8,
+              "goals_for": 134,
               "goals_against": 126,
-              "goal_diff": 6
+              "goal_diff": 8
             },
             {
               "tournament_id": 1339242,
@@ -33528,14 +33728,14 @@
                 "clupik_id": 15880471,
                 "name": "SITAS B"
               },
-              "played": 3,
+              "played": 4,
               "won": 0,
               "drawn": 0,
-              "lost": 3,
+              "lost": 4,
               "points": 0,
               "goals_for": 0,
-              "goals_against": 6,
-              "goal_diff": -6
+              "goals_against": 8,
+              "goal_diff": -8
             }
           ],
           "club_standing": {
@@ -33547,14 +33747,14 @@
               "clupik_id": 15880471,
               "name": "SITAS B"
             },
-            "played": 3,
+            "played": 4,
             "won": 0,
             "drawn": 0,
-            "lost": 3,
+            "lost": 4,
             "points": 0,
             "goals_for": 0,
-            "goals_against": 6,
-            "goal_diff": -6
+            "goals_against": 8,
+            "goal_diff": -8
           },
           "matches": [
             {
@@ -33756,6 +33956,46 @@
               "away_score": null,
               "venue": null,
               "played": false
+            },
+            {
+              "clupik_id": 145950103,
+              "tournament_id": 1339242,
+              "phase_id": 3716954,
+              "phase_name": "COPA DE BRONCE",
+              "round_name": "Jornada 6",
+              "scheduled_at": "2026-12-03 03:00:00",
+              "home_club": {
+                "clupik_id": null,
+                "name": "CIUDAD B"
+              },
+              "away_club": {
+                "clupik_id": null,
+                "name": "SITAS B"
+              },
+              "home_score": 2,
+              "away_score": 0,
+              "venue": null,
+              "played": true
+            },
+            {
+              "clupik_id": 145950104,
+              "tournament_id": 1339242,
+              "phase_id": 3716954,
+              "phase_name": "COPA DE BRONCE",
+              "round_name": "Jornada 6",
+              "scheduled_at": null,
+              "home_club": {
+                "clupik_id": null,
+                "name": "GEVP B"
+              },
+              "away_club": {
+                "clupik_id": null,
+                "name": "descansa"
+              },
+              "home_score": null,
+              "away_score": null,
+              "venue": null,
+              "played": false
             }
           ],
           "club_matches": [
@@ -33856,6 +34096,26 @@
               },
               "home_score": 0,
               "away_score": 2,
+              "venue": null,
+              "played": true
+            },
+            {
+              "clupik_id": 145950103,
+              "tournament_id": 1339242,
+              "phase_id": 3716954,
+              "phase_name": "COPA DE BRONCE",
+              "round_name": "Jornada 6",
+              "scheduled_at": "2026-12-03 03:00:00",
+              "home_club": {
+                "clupik_id": null,
+                "name": "CIUDAD B"
+              },
+              "away_club": {
+                "clupik_id": null,
+                "name": "SITAS B"
+              },
+              "home_score": 2,
+              "away_score": 0,
               "venue": null,
               "played": true
             }
