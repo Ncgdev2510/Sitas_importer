@@ -38,7 +38,7 @@
       "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-28 01:03:09",
-      "updated_at": "2026-09-28 01:03:09",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 95,
@@ -1539,7 +1539,7 @@
       "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-28 01:03:09",
-      "updated_at": "2026-09-28 01:03:09",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 100,
@@ -3040,7 +3040,7 @@
       "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-28 01:03:09",
-      "updated_at": "2026-09-28 01:03:09",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 105,
@@ -4309,7 +4309,7 @@
       "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-28 01:03:09",
-      "updated_at": "2026-09-28 01:03:09",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 109,
@@ -6002,7 +6002,7 @@
       "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-11-24 18:49:35",
-      "updated_at": "2026-11-30 13:16:11",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 126,
@@ -8936,7 +8936,7 @@
       "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-10-19 23:26:47",
-      "updated_at": "2026-11-01 15:38:56",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 114,
@@ -11613,10 +11613,10 @@
       "edition": "Federación de Cestoball de Capital Federal",
       "modality": null,
       "sex": null,
-      "status": null,
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-28 00:56:43",
-      "updated_at": "2026-10-24 21:59:28",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 57,
@@ -14293,10 +14293,10 @@
       "edition": "Federación de Cestoball de Capital Federal",
       "modality": null,
       "sex": null,
-      "status": null,
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-28 00:56:43",
-      "updated_at": "2026-10-24 21:59:28",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 65,
@@ -16973,10 +16973,10 @@
       "edition": "Federación de Cestoball de Capital Federal",
       "modality": null,
       "sex": null,
-      "status": null,
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-10-24 21:59:28",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 1,
@@ -19653,10 +19653,10 @@
       "edition": "APERTURA",
       "modality": null,
       "sex": null,
-      "status": null,
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-28 00:56:43",
-      "updated_at": "2026-10-24 21:59:28",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 73,
@@ -22075,10 +22075,10 @@
       "edition": "CLAUSURA",
       "modality": null,
       "sex": null,
-      "status": "En curso",
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-12-07 21:01:13",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 9,
@@ -24557,46 +24557,46 @@
           "is_active": 0,
           "created_at": "2026-09-27 23:28:52",
           "is_playoff": true,
-          "bracket_data": "{\"rounds\": [{\"round_index\": 0, \"round_name\": \"Semifinal\", \"matches\": [{\"bracket_label\": \"Semifinal 1\", \"match_id\": 145706186, \"round_name\": \"Semifinal\", \"home_club\": {\"name\": \"APV\", \"clupik_id\": 15878719, \"logo_url\": \"https://cdn.leverade.com/thumbnails/Aa4dWlwsexJd.30x30.jpg\", \"is_winner\": false}, \"away_club\": {\"name\": \"GEVP\", \"clupik_id\": 15878709, \"logo_url\": \"https://cdn.leverade.com/thumbnails/AauojBTz3yMC.30x30.jpg\", \"is_winner\": true}, \"is_series\": true, \"series_winner\": \"away\", \"games\": [{\"match_id\": 145706186, \"game_number\": 1, \"home_score\": 108, \"away_score\": 122, \"home_winner\": false, \"away_winner\": true, \"played\": true}, {\"match_id\": 145795587, \"game_number\": 2, \"home_score\": 90, \"away_score\": 92, \"home_winner\": false, \"away_winner\": true, \"played\": true}, {\"match_id\": 145795588, \"game_number\": 3, \"home_score\": null, \"away_score\": null, \"home_winner\": false, \"away_winner\": false, \"played\": false}], \"home_score\": 0, \"away_score\": 2, \"played\": true, \"is_finished\": true, \"scheduled_at\": null, \"venue\": null}, {\"bracket_label\": \"Semifinal 2\", \"match_id\": 145706187, \"round_name\": \"Semifinal\", \"home_club\": {\"name\": \"VELEZ\", \"clupik_id\": 15878712, \"logo_url\": \"https://cdn.leverade.com/thumbnails/AaNNIQmRkTOs.30x30.jpg\", \"is_winner\": false}, \"away_club\": {\"name\": \"SITAS\", \"clupik_id\": 15878711, \"logo_url\": \"https://cdn.leverade.com/thumbnails/Aa1KFxPwczIq.30x30.jpg\", \"is_winner\": true}, \"is_series\": true, \"series_winner\": \"away\", \"games\": [{\"match_id\": 145706187, \"game_number\": 1, \"home_score\": 88, \"away_score\": 80, \"home_winner\": true, \"away_winner\": false, \"played\": true}, {\"match_id\": 145795589, \"game_number\": 2, \"home_score\": 56, \"away_score\": 92, \"home_winner\": false, \"away_winner\": true, \"played\": true}, {\"match_id\": 145795590, \"game_number\": 3, \"home_score\": 66, \"away_score\": 98, \"home_winner\": false, \"away_winner\": true, \"played\": true}], \"home_score\": 1, \"away_score\": 2, \"played\": true, \"is_finished\": true, \"scheduled_at\": \"2026-10-20 23:30:00\", \"venue\": null}]}, {\"round_index\": 2, \"round_name\": \"Tercer y cuarto puesto\", \"matches\": [{\"bracket_label\": \"Tercer y cuarto puesto\", \"match_id\": 145706189, \"round_name\": \"Tercer y cuarto puesto\", \"home_club\": {\"name\": \"APV\", \"clupik_id\": 15878719, \"logo_url\": \"https://cdn.leverade.com/thumbnails/Aa4dWlwsexJd.30x30.jpg\", \"is_winner\": true}, \"away_club\": {\"name\": \"VELEZ\", \"clupik_id\": 15878712, \"logo_url\": \"https://cdn.leverade.com/thumbnails/AaNNIQmRkTOs.30x30.jpg\", \"is_winner\": false}, \"is_series\": true, \"series_winner\": \"home\", \"games\": [{\"match_id\": 145706189, \"game_number\": 1, \"home_score\": 88, \"away_score\": 65, \"home_winner\": true, \"away_winner\": false, \"played\": true}, {\"match_id\": 145856328, \"game_number\": 2, \"home_score\": 86, \"away_score\": 65, \"home_winner\": true, \"away_winner\": false, \"played\": true}, {\"match_id\": 145856329, \"game_number\": 3, \"home_score\": null, \"away_score\": null, \"home_winner\": false, \"away_winner\": false, \"played\": false}], \"home_score\": 2, \"away_score\": 0, \"played\": true, \"is_finished\": true, \"scheduled_at\": null, \"venue\": null}]}, {\"round_index\": 1, \"round_name\": \"Final\", \"matches\": [{\"bracket_label\": \"Final 1\", \"match_id\": 145706188, \"round_name\": \"Final\", \"home_club\": {\"name\": \"GEVP\", \"clupik_id\": 15878709, \"logo_url\": \"https://cdn.leverade.com/thumbnails/AauojBTz3yMC.30x30.jpg\", \"is_winner\": false}, \"away_club\": {\"name\": \"SITAS\", \"clupik_id\": 15878711, \"logo_url\": \"https://cdn.leverade.com/thumbnails/Aa1KFxPwczIq.30x30.jpg\", \"is_winner\": false}, \"is_series\": true, \"series_winner\": null, \"games\": [{\"match_id\": 145706188, \"game_number\": 1, \"home_score\": 88, \"away_score\": 80, \"home_winner\": true, \"away_winner\": false, \"played\": true}, {\"match_id\": 145857008, \"game_number\": 2, \"home_score\": 80, \"away_score\": 92, \"home_winner\": false, \"away_winner\": true, \"played\": true}, {\"match_id\": 145857009, \"game_number\": 3, \"home_score\": null, \"away_score\": null, \"home_winner\": false, \"away_winner\": false, \"played\": false}], \"home_score\": 1, \"away_score\": 1, \"played\": true, \"is_finished\": false, \"scheduled_at\": null, \"venue\": null}]}]}",
+          "bracket_data": "{\"rounds\": [{\"round_index\": 0, \"round_name\": \"Semifinal\", \"matches\": [{\"bracket_label\": \"Semifinal 1\", \"match_id\": 145706186, \"round_name\": \"Semifinal\", \"home_club\": {\"name\": \"APV\", \"clupik_id\": 15878719, \"logo_url\": \"https://cdn.leverade.com/thumbnails/Aa4dWlwsexJd.30x30.jpg\", \"is_winner\": false}, \"away_club\": {\"name\": \"GEVP\", \"clupik_id\": 15878709, \"logo_url\": \"https://cdn.leverade.com/thumbnails/AauojBTz3yMC.30x30.jpg\", \"is_winner\": true}, \"is_series\": true, \"series_winner\": \"away\", \"games\": [{\"match_id\": 145706186, \"game_number\": 1, \"home_score\": 108, \"away_score\": 122, \"home_winner\": false, \"away_winner\": true, \"played\": true}, {\"match_id\": 145795587, \"game_number\": 2, \"home_score\": 90, \"away_score\": 92, \"home_winner\": false, \"away_winner\": true, \"played\": true}, {\"match_id\": 145795588, \"game_number\": 3, \"home_score\": null, \"away_score\": null, \"home_winner\": false, \"away_winner\": false, \"played\": false}], \"home_score\": 0, \"away_score\": 2, \"played\": true, \"is_finished\": true, \"scheduled_at\": null, \"venue\": null}, {\"bracket_label\": \"Semifinal 2\", \"match_id\": 145706187, \"round_name\": \"Semifinal\", \"home_club\": {\"name\": \"VELEZ\", \"clupik_id\": 15878712, \"logo_url\": \"https://cdn.leverade.com/thumbnails/AaNNIQmRkTOs.30x30.jpg\", \"is_winner\": false}, \"away_club\": {\"name\": \"SITAS\", \"clupik_id\": 15878711, \"logo_url\": \"https://cdn.leverade.com/thumbnails/Aa1KFxPwczIq.30x30.jpg\", \"is_winner\": true}, \"is_series\": true, \"series_winner\": \"away\", \"games\": [{\"match_id\": 145706187, \"game_number\": 1, \"home_score\": 88, \"away_score\": 80, \"home_winner\": true, \"away_winner\": false, \"played\": true}, {\"match_id\": 145795589, \"game_number\": 2, \"home_score\": 56, \"away_score\": 92, \"home_winner\": false, \"away_winner\": true, \"played\": true}, {\"match_id\": 145795590, \"game_number\": 3, \"home_score\": 66, \"away_score\": 98, \"home_winner\": false, \"away_winner\": true, \"played\": true}], \"home_score\": 1, \"away_score\": 2, \"played\": true, \"is_finished\": true, \"scheduled_at\": \"2026-10-20 23:30:00\", \"venue\": null}]}, {\"round_index\": 2, \"round_name\": \"Tercer y cuarto puesto\", \"matches\": [{\"bracket_label\": \"Tercer y cuarto puesto\", \"match_id\": 145706189, \"round_name\": \"Tercer y cuarto puesto\", \"home_club\": {\"name\": \"APV\", \"clupik_id\": 15878719, \"logo_url\": \"https://cdn.leverade.com/thumbnails/Aa4dWlwsexJd.30x30.jpg\", \"is_winner\": true}, \"away_club\": {\"name\": \"VELEZ\", \"clupik_id\": 15878712, \"logo_url\": \"https://cdn.leverade.com/thumbnails/AaNNIQmRkTOs.30x30.jpg\", \"is_winner\": false}, \"is_series\": true, \"series_winner\": \"home\", \"games\": [{\"match_id\": 145706189, \"game_number\": 1, \"home_score\": 88, \"away_score\": 65, \"home_winner\": true, \"away_winner\": false, \"played\": true}, {\"match_id\": 145856328, \"game_number\": 2, \"home_score\": 86, \"away_score\": 65, \"home_winner\": true, \"away_winner\": false, \"played\": true}, {\"match_id\": 145856329, \"game_number\": 3, \"home_score\": null, \"away_score\": null, \"home_winner\": false, \"away_winner\": false, \"played\": false}], \"home_score\": 2, \"away_score\": 0, \"played\": true, \"is_finished\": true, \"scheduled_at\": null, \"venue\": null}]}, {\"round_index\": 1, \"round_name\": \"Final\", \"matches\": [{\"bracket_label\": \"Final 1\", \"match_id\": 145706188, \"round_name\": \"Final\", \"home_club\": {\"name\": \"GEVP\", \"clupik_id\": 15878709, \"logo_url\": \"https://cdn.leverade.com/thumbnails/AauojBTz3yMC.30x30.jpg\", \"is_winner\": false}, \"away_club\": {\"name\": \"SITAS\", \"clupik_id\": 15878711, \"logo_url\": \"https://cdn.leverade.com/thumbnails/Aa1KFxPwczIq.30x30.jpg\", \"is_winner\": true}, \"is_series\": true, \"series_winner\": \"away\", \"games\": [{\"match_id\": 145706188, \"game_number\": 1, \"home_score\": 88, \"away_score\": 80, \"home_winner\": true, \"away_winner\": false, \"played\": true}, {\"match_id\": 145857008, \"game_number\": 2, \"home_score\": 80, \"away_score\": 92, \"home_winner\": false, \"away_winner\": true, \"played\": true}, {\"match_id\": 145857009, \"game_number\": 3, \"home_score\": 80, \"away_score\": 92, \"home_winner\": false, \"away_winner\": true, \"played\": true}], \"home_score\": 1, \"away_score\": 2, \"played\": true, \"is_finished\": true, \"scheduled_at\": null, \"venue\": null}]}]}",
           "standings": [
             {
-              "id": 8125,
+              "id": 8714,
               "tournament_id": 2,
               "phase_id": 11,
               "club_id": 20,
               "position": 1,
+              "played": 6,
+              "won": 4,
+              "drawn": 0,
+              "lost": 2,
+              "points": 10,
+              "goals_for": 534,
+              "goals_against": 458,
+              "goal_diff": 76,
+              "updated_at": "2026-12-07 23:12:47",
+              "club_name": "SITAS",
+              "club_clupik_id": 15878711
+            },
+            {
+              "id": 8715,
+              "tournament_id": 2,
+              "phase_id": 11,
+              "club_id": 14,
+              "position": 2,
               "played": 5,
               "won": 3,
               "drawn": 0,
               "lost": 2,
               "points": 8,
-              "goals_for": 442,
-              "goals_against": 378,
-              "goal_diff": 64,
-              "updated_at": "2026-12-07 21:01:13",
-              "club_name": "SITAS",
-              "club_clupik_id": 15878711
-            },
-            {
-              "id": 8124,
-              "tournament_id": 2,
-              "phase_id": 11,
-              "club_id": 14,
-              "position": 2,
-              "played": 4,
-              "won": 3,
-              "drawn": 0,
-              "lost": 1,
-              "points": 7,
-              "goals_for": 382,
-              "goals_against": 370,
-              "goal_diff": 12,
-              "updated_at": "2026-12-07 21:01:13",
+              "goals_for": 462,
+              "goals_against": 462,
+              "goal_diff": 0,
+              "updated_at": "2026-12-07 23:12:47",
               "club_name": "GEVP",
               "club_clupik_id": 15866445
             },
             {
-              "id": 8126,
+              "id": 8716,
               "tournament_id": 2,
               "phase_id": 11,
               "club_id": 23,
@@ -24609,12 +24609,12 @@
               "goals_for": 372,
               "goals_against": 344,
               "goal_diff": 28,
-              "updated_at": "2026-12-07 21:01:13",
+              "updated_at": "2026-12-07 23:12:47",
               "club_name": "APV",
               "club_clupik_id": 15878719
             },
             {
-              "id": 8127,
+              "id": 8717,
               "tournament_id": 2,
               "phase_id": 11,
               "club_id": 22,
@@ -24627,7 +24627,7 @@
               "goals_for": 340,
               "goals_against": 444,
               "goal_diff": -104,
-              "updated_at": "2026-12-07 21:01:13",
+              "updated_at": "2026-12-07 23:12:47",
               "club_name": "VELEZ",
               "club_clupik_id": 15878712
             }
@@ -24786,12 +24786,12 @@
               "scheduled_at": null,
               "home_club_id": 14,
               "away_club_id": 20,
-              "home_score": null,
-              "away_score": null,
+              "home_score": 80,
+              "away_score": 92,
               "venue": null,
-              "played": 0,
+              "played": 1,
               "created_at": "2026-11-13 13:03:36",
-              "updated_at": "2026-12-07 21:01:13",
+              "updated_at": "2026-12-07 23:12:47",
               "home_club_name": "GEVP",
               "away_club_name": "SITAS"
             },
@@ -25044,10 +25044,10 @@
                       "name": "SITAS",
                       "clupik_id": 15878711,
                       "logo_url": "https://cdn.leverade.com/thumbnails/Aa1KFxPwczIq.30x30.jpg",
-                      "is_winner": false
+                      "is_winner": true
                     },
                     "is_series": true,
-                    "series_winner": null,
+                    "series_winner": "away",
                     "games": [
                       {
                         "match_id": 145706188,
@@ -25070,17 +25070,17 @@
                       {
                         "match_id": 145857009,
                         "game_number": 3,
-                        "home_score": null,
-                        "away_score": null,
+                        "home_score": 80,
+                        "away_score": 92,
                         "home_winner": false,
-                        "away_winner": false,
-                        "played": false
+                        "away_winner": true,
+                        "played": true
                       }
                     ],
                     "home_score": 1,
-                    "away_score": 1,
+                    "away_score": 2,
                     "played": true,
-                    "is_finished": false,
+                    "is_finished": true,
                     "scheduled_at": null,
                     "venue": null
                   }
@@ -25640,10 +25640,10 @@
       "edition": "APERTURA",
       "modality": null,
       "sex": null,
-      "status": null,
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-28 00:56:43",
-      "updated_at": "2026-10-24 21:59:28",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 78,
@@ -27339,10 +27339,10 @@
       "edition": "CLAUSURA",
       "modality": null,
       "sex": null,
-      "status": "En curso",
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-12-07 21:01:13",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 13,
@@ -30145,10 +30145,10 @@
       "edition": "APERTURA",
       "modality": null,
       "sex": null,
-      "status": null,
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-28 00:56:43",
-      "updated_at": "2026-10-24 21:59:28",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 82,
@@ -32294,10 +32294,10 @@
       "edition": "CLAUSURA",
       "modality": null,
       "sex": null,
-      "status": "En curso",
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-12-07 21:01:13",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 16,
@@ -35872,10 +35872,10 @@
       "edition": "APERTURA",
       "modality": null,
       "sex": null,
-      "status": null,
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-10-24 21:59:28",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 40,
@@ -36989,10 +36989,10 @@
       "edition": "CLAUSURA",
       "modality": null,
       "sex": null,
-      "status": "En curso",
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-12-07 21:01:13",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 20,
@@ -38379,7 +38379,7 @@
       "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-09-28 01:03:09",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 43,
@@ -39487,10 +39487,10 @@
       "edition": "CLAUSURA",
       "modality": null,
       "sex": null,
-      "status": "En curso",
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-12-07 21:01:14",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 23,
@@ -40421,7 +40421,7 @@
       "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-09-28 01:03:09",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 44,
@@ -41439,10 +41439,10 @@
       "edition": "CLAUSURA",
       "modality": null,
       "sex": null,
-      "status": "En curso",
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-12-07 21:01:14",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 24,
@@ -42802,10 +42802,10 @@
       "edition": "APERTURA",
       "modality": null,
       "sex": null,
-      "status": null,
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-10-24 21:59:28",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 48,
@@ -45014,10 +45014,10 @@
       "edition": "CLAUSURA",
       "modality": null,
       "sex": null,
-      "status": "En curso",
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-12-07 21:01:14",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 28,
@@ -47244,10 +47244,10 @@
       "edition": "APERTURA",
       "modality": null,
       "sex": null,
-      "status": null,
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-10-24 21:59:28",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 45,
@@ -48775,10 +48775,10 @@
       "edition": "CLAUSURA",
       "modality": null,
       "sex": null,
-      "status": "En curso",
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-12-07 21:01:14",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 25,
@@ -50374,10 +50374,10 @@
       "edition": "APERTURA",
       "modality": null,
       "sex": null,
-      "status": null,
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-10-24 21:59:28",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 54,
@@ -52718,7 +52718,7 @@
       "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-28 00:56:43",
-      "updated_at": "2026-09-28 01:03:09",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 87,
@@ -53715,10 +53715,10 @@
       "edition": "CLAUSURA",
       "modality": null,
       "sex": null,
-      "status": "En curso",
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-12-07 21:01:14",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 34,
@@ -56056,10 +56056,10 @@
       "edition": "APERTURA",
       "modality": null,
       "sex": null,
-      "status": null,
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-10-24 21:59:28",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 51,
@@ -58304,10 +58304,10 @@
       "edition": "CLAUSURA",
       "modality": null,
       "sex": null,
-      "status": "En curso",
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-12-07 21:01:14",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 31,
@@ -60200,15 +60200,15 @@
               "phase_id": 33,
               "club_id": 33,
               "position": 3,
-              "played": 4,
-              "won": 2,
+              "played": 5,
+              "won": 3,
               "drawn": 0,
               "lost": 2,
-              "points": 6,
-              "goals_for": 262,
+              "points": 8,
+              "goals_for": 282,
               "goals_against": 278,
-              "goal_diff": -16,
-              "updated_at": "2026-12-07 21:01:14",
+              "goal_diff": 4,
+              "updated_at": "2026-12-07 23:12:47",
               "club_name": "HACOAJ FLEX",
               "club_clupik_id": 15912253
             },
@@ -60249,11 +60249,29 @@
               "club_clupik_id": 15912286
             },
             {
+              "id": 112,
+              "tournament_id": 10,
+              "phase_id": 33,
+              "club_id": 36,
+              "position": 6,
+              "played": 4,
+              "won": 1,
+              "drawn": 0,
+              "lost": 3,
+              "points": 4,
+              "goals_for": 134,
+              "goals_against": 222,
+              "goal_diff": -88,
+              "updated_at": "2026-12-07 23:12:47",
+              "club_name": "SITAS FLEX",
+              "club_clupik_id": 15912256
+            },
+            {
               "id": 114,
               "tournament_id": 10,
               "phase_id": 33,
               "club_id": 40,
-              "position": 5,
+              "position": 7,
               "played": 0,
               "won": 0,
               "drawn": 0,
@@ -60265,24 +60283,6 @@
               "updated_at": "2026-10-23 21:51:01",
               "club_name": "APV FLEX",
               "club_clupik_id": 15912291
-            },
-            {
-              "id": 112,
-              "tournament_id": 10,
-              "phase_id": 33,
-              "club_id": 36,
-              "position": 6,
-              "played": 3,
-              "won": 1,
-              "drawn": 0,
-              "lost": 2,
-              "points": 4,
-              "goals_for": 134,
-              "goals_against": 202,
-              "goal_diff": -68,
-              "updated_at": "2026-12-07 21:01:14",
-              "club_name": "SITAS FLEX",
-              "club_clupik_id": 15912256
             }
           ],
           "matches": [
@@ -60511,12 +60511,12 @@
               "scheduled_at": "2026-12-05 12:00:00",
               "home_club_id": 36,
               "away_club_id": 33,
-              "home_score": null,
-              "away_score": null,
+              "home_score": 0,
+              "away_score": 20,
               "venue": null,
-              "played": 0,
+              "played": 1,
               "created_at": "2026-12-07 21:01:14",
-              "updated_at": "2026-12-07 21:01:14",
+              "updated_at": "2026-12-07 23:12:47",
               "home_club_name": "SITAS FLEX",
               "away_club_name": "HACOAJ FLEX"
             },
@@ -60552,10 +60552,10 @@
       "edition": "APERTURA",
       "modality": null,
       "sex": null,
-      "status": null,
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-28 00:56:43",
-      "updated_at": "2026-10-24 21:59:28",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 91,
@@ -62251,10 +62251,10 @@
       "edition": "CLAUSURA",
       "modality": null,
       "sex": null,
-      "status": "En curso",
+      "status": "Finalizada",
       "manager_id": null,
       "created_at": "2026-09-27 23:28:52",
-      "updated_at": "2026-12-07 21:01:14",
+      "updated_at": "2026-12-07 23:12:47",
       "phases": [
         {
           "id": 37,
@@ -65552,13 +65552,13 @@
     "club": "SITAS",
     "stats": {
       "tournaments_played": 28,
-      "total_pj": 300,
-      "total_pg": 204,
-      "total_pp": 96,
-      "total_pts": 487,
-      "total_gf": 22417,
-      "total_gc": 18795,
-      "total_diff": 3622
+      "total_pj": 302,
+      "total_pg": 205,
+      "total_pp": 97,
+      "total_pts": 489,
+      "total_gf": 22509,
+      "total_gc": 18895,
+      "total_diff": 3614
     },
     "recent_matches": [
       {
@@ -65636,12 +65636,12 @@
         "scheduled_at": "2026-12-05 12:00:00",
         "home_club_id": 36,
         "away_club_id": 33,
-        "home_score": null,
-        "away_score": null,
+        "home_score": 0,
+        "away_score": 20,
         "venue": null,
-        "played": 0,
+        "played": 1,
         "created_at": "2026-12-07 21:01:14",
-        "updated_at": "2026-12-07 21:01:14",
+        "updated_at": "2026-12-07 23:12:47",
         "season": "2026",
         "category": "SUB 17 FLEX",
         "edition": "CLAUSURA",

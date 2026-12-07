@@ -1884,6 +1884,151 @@ tr.sitas-row .club-cell {
   gap: 0.75rem;
 }
 
+.upcoming-recess-card {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem 2.25rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.14) 0%, rgba(245, 158, 11, 0.08) 52%, var(--bg-card) 100%);
+  border: 1px solid rgba(225, 29, 72, 0.32);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="light"] .upcoming-recess-card {
+  background: linear-gradient(135deg, rgba(255, 228, 230, 0.72) 0%, rgba(254, 243, 199, 0.48) 52%, #ffffff 100%);
+  border-color: rgba(225, 29, 72, 0.24);
+}
+
+.recess-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--sitas-red), #be123c);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 22px var(--sitas-red-glow);
+}
+
+.recess-icon-wrap svg,
+.recess-icon-wrap i {
+  width: 30px;
+  height: 30px;
+}
+
+.recess-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.recess-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 0.24rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #f59e0b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+[data-theme="light"] .recess-pill {
+  background: rgba(245, 158, 11, 0.15);
+  color: #b45309;
+}
+
+.recess-content h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.recess-content p {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  max-width: 720px;
+}
+
+.recess-content p strong {
+  color: var(--text-primary);
+}
+
+.recess-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.45rem;
+}
+
+.recess-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-full);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.recess-btn svg,
+.recess-btn i {
+  width: 15px;
+  height: 15px;
+}
+
+.recess-btn-primary {
+  background: var(--sitas-red);
+  color: #ffffff;
+  border: 1px solid var(--sitas-red);
+  box-shadow: 0 4px 12px var(--sitas-red-glow);
+}
+
+.recess-btn-primary:hover {
+  background: #be123c;
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+.recess-btn-secondary {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.recess-btn-secondary:hover {
+  border-color: var(--border-active);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 680px) {
+  .upcoming-recess-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.4rem 1.25rem;
+    gap: 1rem;
+  }
+
+  .recess-icon-wrap {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+  }
+}
+
 /* ==========================================
    LIGHT THEME CONTRAST OVERRIDES
    ========================================== */

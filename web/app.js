@@ -1378,10 +1378,31 @@ async function loadUpcomingSchedule() {
     }
 
     if (matches.length === 0) {
+      if (roundInfo) {
+        roundInfo.innerHTML = `<i data-lucide="sun"></i> Receso de Temporada · Volvemos en 2027`;
+      }
       grid.innerHTML = `
-        <div class="upcoming-empty-card">
-          <i data-lucide="calendar-check"></i>
-          <p>No hay partidos cargados en el cronograma para esta semana.</p>
+        <div class="upcoming-recess-card">
+          <div class="recess-icon-wrap" aria-hidden="true">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <div class="recess-content">
+            <span class="recess-pill">🏆 FIN DE TEMPORADA 2026 · RECESO</span>
+            <h3>¡Cerramos un gran 2026! Nos volvemos a encontrar en 2027</h3>
+            <p>
+              Ya finalizaron todos los partidos oficiales del año. Estamos en receso de verano y retomaremos el cronograma semanal apenas comiencen las actividades y torneos de la <strong>temporada 2027</strong>.
+            </p>
+            <div class="recess-actions">
+              <a href="#section-podiums" class="recess-btn recess-btn-primary">
+                <i data-lucide="award"></i>
+                <span>Ver Podios Históricos</span>
+              </a>
+              <a href="#section-tournaments" class="recess-btn recess-btn-secondary">
+                <i data-lucide="shield"></i>
+                <span>Repasar Torneos 2026</span>
+              </a>
+            </div>
+          </div>
         </div>
       `;
       if (window.lucide) window.lucide.createIcons();
